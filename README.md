@@ -12,6 +12,9 @@
 
 **最终入口：[`index.html`](./index.html)（单文件、自包含、离线可直接打开）**
 
+**在线观看（GitHub Pages）：<https://azumaseren314.github.io/liHe/>**  
+**Git 仓库：<https://github.com/azumaseren314/liHe>**
+
 ---
 
 ## 一、立即观看
