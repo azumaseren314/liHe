@@ -63,8 +63,11 @@
         <button class="ctrl" id="btn-pause" type="button" aria-pressed="false" aria-label="暂停体验" aria-keyshortcuts="P" title="暂停 / 继续（空格）">
           <span class="ctrl__label" id="pauseLabel">暂停</span>
         </button>
-        <button class="ctrl ctrl--auto" id="btn-autoplay" type="button" aria-pressed="false" aria-label="从开头播放全片" aria-keyshortcuts="A" title="从开头播放全片（A）">
+        <button class="ctrl ctrl--auto" id="btn-autoplay" type="button" aria-pressed="false" aria-label="从当前位置播放" aria-keyshortcuts="A" title="从当前位置播放（A）">
           <span class="ctrl__label" id="playLabel">播放</span>
+        </button>
+        <button class="ctrl ctrl--speed" id="btn-speed" type="button" aria-label="播放速度：1 倍（点击切换）" aria-keyshortcuts="[ ]" title="播放速度 1×（点击切换；[ 减速 / ] 加速）">
+          <span class="ctrl__label"><span class="speed-prefix">速度 </span><span id="speedLabel">1×</span></span>
         </button>
         <button class="ctrl" id="btn-replay" type="button" aria-label="重新体验" aria-keyshortcuts="R" title="重历（R）">
           <span class="ctrl__label">重历</span>
@@ -294,7 +297,8 @@
             <ul class="glossary__keys">
               <li><span>滚动 / 上滑</span>推移白昼</li>
               <li><span>光标 / 触摸</span>提灯</li>
-              <li><span>播放 / A</span>从开头慢慢播放全片（约 3 分 45 秒）；再按停止；滚动、触控、方向键或点画面即由你接管</li>
+              <li><span>播放 / A</span>从当前位置继续播放，不再从头重来；再按即停；滚动、触控、方向键或点画面即由你接管</li>
+              <li><span>速度 / [ ]</span>切换 0.5× · 0.75× · 1× · 1.25× · 1.5× · 2×（1× 全程约 3 分 41 秒；只影响播放，不影响手动滚动）</li>
               <li><span>空格 / P</span>暂停 / 继续（暂停时播放也停驻）</li>
               <li><span>R</span>重历　<span>G</span>释文　<span>M</span>声景　<span>Esc</span>合上释文</li>
               <li><span>声音</span>可选，默认静默，建议佩戴耳机；播放不会替你开声</li>
@@ -339,7 +343,7 @@
         <p>食熊则肥，食蛙则瘦。</p>
         <p>神君何在？太一安有？</p>
       </div>
-      <p>这是一件以滚动推进的四幕沉浸式数字诗装置。右上角「播放」会从开头慢慢播完全片（约 3 分 45 秒）；滚动、触控、方向键或点一下画面，便由你接管。移动鼠标或指尖可以扰动光、尘埃与景深。右上角也可开启声景、暂停、重历或打开释文。键盘快捷键：A 播放 / 停止，P 暂停，R 重历，G 释文，M 声景，Esc 关闭释文。</p>
+      <p>这是一件以滚动推进的四幕沉浸式数字诗装置。右上角「播放」会从当前位置继续慢慢播完余下的流程，不会从头重来；旁边的速度键可切换 0.5×–2×。滚动、触控、方向键或点一下画面，便由你接管。移动鼠标或指尖可以扰动光、尘埃与景深。右上角也可开启声景、暂停、重历或打开释文。键盘快捷键：A 播放 / 停止，[ ] 调速，P 暂停，R 重历，G 释文，M 声景，Esc 关闭释文。</p>
     </div>
   </div>
 

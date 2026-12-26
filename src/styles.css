@@ -392,6 +392,10 @@ html.is-prologue .act-readout__en { display: none; }
   box-shadow: 0 0 8px rgba(228, 197, 138, 0.7);
 }
 .ctrl--sound.is-busy { opacity: 0.45; }
+.ctrl--speed { letter-spacing: 0.08em; }
+.ctrl--speed .speed-prefix { opacity: 0.58; }
+.ctrl--speed.is-fast #speedLabel { color: #ead9b6; }
+.ctrl--speed.is-slow #speedLabel { color: #a9a397; }
 
 /* ---------- stage & acts ------------------------------------------------- */
 
@@ -1638,6 +1642,7 @@ html.is-replaying .curtain { opacity: 1; transition: opacity 0.28s ease; }
   .controls { margin: -8px -5px 0 0; gap: 0; }
   .ctrl { padding: 12px 7px; min-width: 40px; font-size: 10.5px; letter-spacing: 0.12em; }
   .ctrl__dot { margin-left: 0; }
+  .ctrl--speed .speed-prefix { display: none; }
   .wick { bottom: calc(12px + env(safe-area-inset-bottom, 0px)); width: clamp(110px, 34vw, 160px); }
   .scroll-hint { bottom: 10.5vh; gap: 8px; }
   .scroll-hint__idle,
@@ -1821,6 +1826,7 @@ html.is-ending .hud__left {
 }
 html.is-ending #btn-pause,
 html.is-ending #btn-autoplay,
+html.is-ending #btn-speed,
 html.is-ending #btn-replay { display: none !important; }
 html.is-ending .wick { opacity: 0 !important; }
 html.is-ending .pointer-glow,

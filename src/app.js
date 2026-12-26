@@ -85,14 +85,15 @@
   };
 
   /* ------------------------------------------------------------------------
-     play button — one press starts the whole day from the beginning.
-     Reset to p=0, rest 4 s on the title, then walk slowly through every
-     movement to the end card (≈ 3 min 45 s). Playback never starts on its own.
-     Pressing 停止, scrolling, touching, using arrow keys or clicking the stage
-     hands control back to the visitor; pause holds playback and resumes it.
+     play button — play the whole day slowly from WHERE YOU ARE.
+     Pressing 播放 picks up at the current progress (no reset), walks through
+     the remaining movements at the chosen speed, and stops on the end card
+     (≈ 3 min 41 s at 1×). Playback never starts on its own. Pressing 停止,
+     scrolling, touching, arrow keys, Home/End or clicking the stage hands
+     control back; pause holds playback; 重历 returns to the beginning and
+     stops. Speeds: 0.5 / 0.75 / 1 / 1.25 / 1.5 / 2 × (button, or [ and ]).
      ------------------------------------------------------------------------ */
   const AUTO_PROGRAM = [
-    { p: 0.00, hold: 4.0 },
     { from: 0.00, to: 0.06, dur: 9.0 },
     { from: 0.06, to: 0.26, dur: 36.0 },
     { from: 0.26, to: 0.47, dur: 46.0 },
@@ -104,13 +105,13 @@
     const segs = [];
     let t = 0;
     for (const step of AUTO_PROGRAM) {
-      if (typeof step.hold === 'number') { t += step.hold; continue; }
       segs.push({ from: step.from, to: step.to, dur: step.dur, t0: t, t1: t + step.dur });
       t += step.dur;
     }
     return { segs, total: t };
   })();
   const AUTO_TOTAL = AUTO.total;
+  const PLAYBACK_SPEEDS = [0.5, 0.75, 1, 1.25, 1.5, 2];
 
   function autoPAt(t) {
     if (!(t > 0)) return 0;
@@ -119,6 +120,16 @@
       if (t <= s.t1) return s.from + (s.to - s.from) * ((t - s.t0) / s.dur);
     }
     return 1;
+  }
+  function autoClockForP(p) {
+    if (!(p > 0)) return 0;
+    for (const s of AUTO.segs) {
+      if (p <= s.to) {
+        const f = clamp((p - s.from) / (s.to - s.from), 0, 1);
+        return s.t0 + f * s.dur;
+      }
+    }
+    return AUTO.segs[AUTO.segs.length - 1].t1;
   }
   const QUALITY_PRESETS = {
     high: { label: 'high', dprCap: 1.5, baseScale: 1.0, maxPixels: 2600000, q: 2 },
@@ -156,6 +167,8 @@
     btnSound: $('#btn-sound'),
     btnPause: $('#btn-pause'),
     btnAuto: $('#btn-autoplay'),
+    btnSpeed: $('#btn-speed'),
+    speedLabel: $('#speedLabel'),
     pauseLabel: $('#pauseLabel'),
     btnReplay: $('#btn-replay'),
     btnGlossary: $('#btn-glossary'),
@@ -222,6 +235,8 @@
   let autoEnded = false;
   let autoClock = 0;
   let autoExpectedY = 0;
+  let playbackSpeed = 1;
+  let speedIndex = PLAYBACK_SPEEDS.indexOf(1);
   let glossaryOpener = null;
   let fps = 60;
   let fpsAccum = 0;
@@ -896,13 +911,52 @@ void main() {
   }
 
   /* ------------------------------------------------------------------------
-     auto-play controls
+     playback + speed controls
      ------------------------------------------------------------------------ */
+  function formatSpeed(v) { return String(v) + '×'; }
+
+  function updateSpeedUI() {
+    if (el.speedLabel) el.speedLabel.textContent = formatSpeed(playbackSpeed);
+    if (el.btnSpeed) {
+      el.btnSpeed.setAttribute('aria-label', '播放速度：' + playbackSpeed + ' 倍（点击切换）');
+      el.btnSpeed.setAttribute('title', '播放速度 ' + formatSpeed(playbackSpeed) + '（点击切换；[ 减速 / ] 加速）');
+      el.btnSpeed.classList.toggle('is-fast', playbackSpeed > 1);
+      el.btnSpeed.classList.toggle('is-slow', playbackSpeed < 1);
+    }
+    html.dataset.speed = String(playbackSpeed);
+  }
+
+  function setPlaybackSpeed(v, opts = {}) {
+    const n = Number(v);
+    if (!isFinite(n)) return playbackSpeed;
+    let best = 0;
+    let bd = 1e9;
+    PLAYBACK_SPEEDS.forEach((s, i) => {
+      const d = Math.abs(s - n);
+      if (d < bd) { bd = d; best = i; }
+    });
+    const prev = playbackSpeed;
+    speedIndex = best;
+    playbackSpeed = PLAYBACK_SPEEDS[best];
+    updateSpeedUI();
+    if (playbackSpeed !== prev && !opts.silent) {
+      showToast('播放速度 ' + formatSpeed(playbackSpeed), 1300);
+      announce('播放速度 ' + playbackSpeed + ' 倍');
+    }
+    return playbackSpeed;
+  }
+
+  function cycleSpeed(dir = 1) {
+    const n = PLAYBACK_SPEEDS.length;
+    speedIndex = (speedIndex + (dir < 0 ? -1 : 1) + n) % n;
+    return setPlaybackSpeed(PLAYBACK_SPEEDS[speedIndex]);
+  }
+
   function updateAutoUI() {
     if (el.btnAuto) {
       el.btnAuto.setAttribute('aria-pressed', autoOn ? 'true' : 'false');
-      el.btnAuto.setAttribute('aria-label', autoOn ? '停止播放' : '从开头播放全片');
-      el.btnAuto.setAttribute('title', autoOn ? '停止播放（A）' : '从开头播放全片（A）');
+      el.btnAuto.setAttribute('aria-label', autoOn ? '停止播放' : '从当前位置播放');
+      el.btnAuto.setAttribute('title', autoOn ? '停止播放（A）' : '从当前位置播放（A）');
       el.btnAuto.classList.toggle('is-on', autoOn);
       const lab = $('#playLabel');
       if (lab) lab.textContent = autoOn ? '停止' : '播放';
@@ -934,24 +988,38 @@ void main() {
     return true;
   }
 
-  // Reset to the very beginning and play the whole day through.
-  function startTour() {
-    if (STILL || replaying) return false;
+  // Pick up at the current progress and play the rest of the day — never resets.
+  function startPlayback(opts = {}) {
+    if (STILL || replaying || glossaryOpen) return false;
+    if (currentP >= 0.999) {
+      if (!opts.silent) {
+        showToast('已是终章 · 按 R 重历后再播放', 2000);
+        announce('已是终章');
+      }
+      return false;
+    }
+    if (userPaused) {
+      userPaused = false;
+      updatePauseUI();
+      updateFreeze();
+    }
     autoEnded = false;
     autoOn = true;
-    autoClock = 0;
-    autoExpectedY = 0;
+    autoClock = autoClockForP(currentP);
+    autoExpectedY = Math.round(currentP * maxScroll());
     updateAutoUI();
-    replay({ auto: true });
-    showToast('从开头播放全片 · 约 3 分 45 秒 · 滚动或触控可接管', 3000);
-    announce('从开头播放全片，约三分四十五秒；滚动、触控或按键可随时接管');
+    if (!opts.silent) {
+      const remain = Math.max(1, Math.ceil((AUTO_TOTAL - autoClock) / playbackSpeed));
+      showToast('从当前位置播放 · ' + formatSpeed(playbackSpeed) + ' · 约 ' + Math.floor(remain / 60) + ' 分 ' + String(remain % 60).padStart(2, '0') + ' 秒', 2800);
+      announce('从当前位置继续播放，速度 ' + playbackSpeed + ' 倍，约 ' + Math.floor(remain / 60) + ' 分 ' + (remain % 60) + ' 秒');
+    }
     return true;
   }
 
   function togglePlayback() {
     if (replaying) return false;
     if (autoOn) return stopAuto('button');
-    return startTour();
+    return startPlayback();
   }
 
   function lockBackgroundInert(modal) {
@@ -1012,12 +1080,14 @@ void main() {
   /* ------------------------------------------------------------------------
      replay
      ------------------------------------------------------------------------ */
-  function replay(opts = {}) {
+  function replay() {
     if (replaying) return;
     if (glossaryOpen) closeGlossary({ restoreFocus: false, silent: true });
-    // 重历 / R / 终章「再斟一杯」 return to a still, manual beginning; only the
-    // 播放 button passes { auto: true } to keep playing through the reset.
-    const restartAuto = !!opts.auto;
+    // 重历 / R / 终章「再斟一杯」 return to a still, manual beginning and stop playback.
+    autoOn = false;
+    autoClock = 0;
+    autoEnded = false;
+    updateAutoUI();
     replaying = true;
     userPaused = false;
     endAccum = 0;
@@ -1036,7 +1106,7 @@ void main() {
       if (STILL) fixedP = 0;
       time = 0;
       endAccum = 0;
-      autoOn = restartAuto;
+      autoOn = false;
       autoEnded = false;
       autoClock = 0;
       autoExpectedY = 0;
@@ -1217,6 +1287,7 @@ void main() {
     el.btnSound.addEventListener('click', () => { toggleSound(); });
     el.btnPause.addEventListener('click', () => { togglePause(); });
     if (el.btnAuto) el.btnAuto.addEventListener('click', () => { togglePlayback(); });
+    if (el.btnSpeed) el.btnSpeed.addEventListener('click', () => { cycleSpeed(1); });
     el.btnReplay.addEventListener('click', () => { replay(); });
     // (playback toggle is bound with the other controls above)
     el.btnGlossary.addEventListener('click', () => { openGlossary(); });
@@ -1336,6 +1407,11 @@ void main() {
       togglePlayback();
       return;
     }
+    if (key === '[' || key === ']') {
+      e.preventDefault();
+      cycleSpeed(key === ']' ? 1 : -1);
+      return;
+    }
     if (lower === 'p' || (key === ' ' && !interactive)) {
       e.preventDefault();
       togglePause();
@@ -1440,6 +1516,7 @@ void main() {
       autoEnded,
       autoElapsed: Math.round(autoClock * 100) / 100,
       autoTotal: AUTO_TOTAL,
+      playbackSpeed,
       soundOn,
       glossaryOpen,
       webgl: webglOk ? 'ok' : 'fallback',
@@ -1496,10 +1573,12 @@ void main() {
     togglePause,
     replay,
     togglePlayback,
-    play: startTour,
+    play: startPlayback,
     stopPlayback() { return stopAuto('button'); },
     toggleAuto: togglePlayback,
-    setAuto(on) { return on ? startTour() : stopAuto('button'); },
+    setAuto(on) { return on ? startPlayback() : stopAuto('button'); },
+    setSpeed(v) { return setPlaybackSpeed(v); },
+    cycleSpeed,
     toggleGlossary(open) {
       if (open === true) return openGlossary();
       if (open === false) return closeGlossary();
@@ -1565,7 +1644,7 @@ void main() {
     // playback: the only writer of the scroll position while it runs.
     // Pause / glossary / replay / tab-hidden all stop the clock via `frozen` or rAF.
     if (autoOn && ready) {
-      autoClock += autoDt;
+      autoClock += autoDt * playbackSpeed;
       if (autoClock >= AUTO_TOTAL) {
         autoClock = AUTO_TOTAL;
         targetP = 1;
@@ -1695,6 +1774,7 @@ void main() {
 
     updatePauseUI();
     updateAutoUI();
+    updateSpeedUI();
     syncBackgroundInert();
     updateScene(currentP, 0, performance.now());
     if (initialP >= END_CARD_STILL) {
