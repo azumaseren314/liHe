@@ -1,0 +1,24 @@
+{
+  "baseUrl": "http://127.0.0.1:4173/prototype/audio/index.html",
+  "outDir": "qa/shots/proto/audio",
+  "prefix": "audio",
+  "defaults": { "viewport": "1440x900", "dpr": 1, "wait": 1400 },
+  "scenarios": [
+    { "name": "load", "tag": "d", "actions": [
+      { "shot": "audio-d-load.png" },
+      { "eval": "window.__audioPage && window.__audioPage.getState()" },
+      { "eval": "JSON.stringify({qa: window.__qa.audio, live: window.__qa.audioObjs.map(c => c.state)})" }
+    ] },
+    { "name": "sound-on", "tag": "d", "actions": [
+      { "click": "#sound-toggle" }, { "wait": 1000 },
+      { "shot": "audio-d-sound-on.png" },
+      { "eval": "window.__audioPage && window.__audioPage.getState()" },
+      { "eval": "JSON.stringify({qa: window.__qa.audio, live: window.__qa.audioObjs.map(c => c.state)})" }
+    ] },
+    { "name": "sound-on-mobile", "tag": "m", "viewport": "390x844", "mobile": true, "actions": [
+      { "click": "#sound-toggle" }, { "wait": 900 },
+      { "shot": "audio-m-sound-on.png" },
+      { "eval": "window.__audioPage && window.__audioPage.getState()" }
+    ] }
+  ]
+}

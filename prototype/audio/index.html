@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>苦昼短 · 声景研究</title>
+<style>
+  :root {
+    --ink: #070706;
+    --ink-2: #0d0c0a;
+    --bone: #e9e3d5;
+    --bone-dim: #b9b2a2;
+    --mute: #777166;
+    --gold: #b4945a;
+    --gold-bright: #d8bc80;
+    --gold-dim: rgba(180, 148, 90, .34);
+    --hair: rgba(233, 227, 213, .13);
+    --serif: "Songti SC", "STSong", "SimSun", "Noto Serif SC", "Source Han Serif SC", "Source Han Serif CN", "Times New Roman", serif;
+    --mono: "SF Mono", "JetBrains Mono", "Cascadia Mono", "Consolas", "Menlo", "Courier New", monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  html { background: var(--ink); }
+  body {
+    min-height: 100vh;
+    min-height: 100svh;
+    color: var(--bone);
+    font-family: var(--serif);
+    background:
+      radial-gradient(1100px 760px at 50% 8%, rgba(108, 84, 44, .17), transparent 62%),
+      radial-gradient(900px 700px at 78% 96%, rgba(84, 28, 14, .12), transparent 64%),
+      radial-gradient(700px 500px at 12% 78%, rgba(30, 42, 54, .15), transparent 66%),
+      var(--ink);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body::before {
+    content: "";
+    position: fixed; inset: 0;
+    pointer-events: none;
+    background: radial-gradient(ellipse at center, transparent 52%, rgba(0, 0, 0, .55) 100%);
+    z-index: 0;
+  }
+  .mono { font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; }
+
+  .stage {
+    position: relative;
+    z-index: 1;
+    width: min(980px, 100%);
+    margin: 0 auto;
+    padding: clamp(28px, 6vh, 74px) clamp(20px, 5vw, 64px) 46px;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: clamp(26px, 5vh, 54px);
+  }
+
+  /* ---------- masthead ---------- */
+  .masthead { position: relative; padding-top: 6px; }
+  .eyebrow { color: var(--gold); font-family: var(--mono); font-size: 10.5px; letter-spacing: .32em; text-transform: uppercase; display: flex; align-items: center; gap: 12px; }
+  .eyebrow::before { content: ""; width: 28px; height: 1px; background: var(--gold); opacity: .7; }
+  .masthead h1 {
+    margin: 16px 0 0 -0.04em;
+    font-weight: 900;
+    font-size: clamp(52px, 9.6vw, 108px);
+    line-height: 1.02;
+    letter-spacing: .06em;
+    color: var(--bone);
+    text-shadow: 0 0 46px rgba(216, 188, 128, .14);
+  }
+  .poet { margin-top: 14px; color: var(--bone-dim); font-size: 13px; letter-spacing: .5em; }
+  .epigraph {
+    margin: 22px 0 0;
+    color: var(--mute);
+    font-size: clamp(14px, 1.6vw, 17px);
+    letter-spacing: .16em;
+    line-height: 2;
+  }
+  .moon {
+    position: absolute;
+    right: clamp(-10px, 2vw, 34px);
+    top: clamp(-6px, 1vh, 18px);
+    width: clamp(76px, 12vw, 128px);
+    height: clamp(76px, 12vw, 128px);
+    border-radius: 50%;
+    border: 1px solid var(--gold-dim);
+    background: radial-gradient(circle at 36% 32%, rgba(233, 227, 213, .10), rgba(233, 227, 213, .015) 46%, transparent 70%);
+    box-shadow: 0 0 60px rgba(216, 188, 128, .07), inset 0 0 40px rgba(0, 0, 0, .5);
+    pointer-events: none;
+  }
+  .moon::after {
+    content: "";
+    position: absolute; inset: 18%;
+    border-radius: 50%;
+    border: 1px solid rgba(180, 148, 90, .16);
+  }
+
+  /* ---------- player ---------- */
+  .player {
+    border-top: 1px solid var(--hair);
+    border-bottom: 1px solid var(--hair);
+    padding: clamp(20px, 3.4vh, 32px) 0 clamp(18px, 3vh, 28px);
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+
+  button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .btn {
+    position: relative;
+    padding: 12px 22px;
+    font-size: 14px;
+    letter-spacing: .28em;
+    text-indent: .28em;
+    border: 1px solid var(--hair);
+    color: var(--bone-dim);
+    transition: border-color .4s ease, color .4s ease, background .4s ease, box-shadow .4s ease;
+    background: rgba(233, 227, 213, .015);
+  }
+  .btn:hover { border-color: var(--gold-dim); color: var(--bone); }
+  .btn:active { transform: translateY(1px); }
+  .btn:focus-visible, select:focus-visible, input[type="range"]:focus-visible { outline: 1px solid var(--gold-bright); outline-offset: 4px; }
+  .btn.primary { min-width: 168px; border-color: var(--gold); color: var(--gold-bright); letter-spacing: .34em; }
+  .btn.primary:hover { background: rgba(180, 148, 90, .09); box-shadow: 0 0 34px rgba(180, 148, 90, .12); }
+  .btn.primary.is-on { color: var(--ink); background: var(--gold-bright); border-color: var(--gold-bright); box-shadow: 0 0 40px rgba(216, 188, 128, .22); }
+  .btn.primary.is-on:hover { background: var(--bone); border-color: var(--bone); }
+  .btn.ghost { padding: 12px 16px; letter-spacing: .2em; text-indent: .2em; font-size: 13px; }
+  .btn.ghost[aria-pressed="true"] { color: var(--gold-bright); border-color: var(--gold-dim); }
+  .btn.quiet { margin-left: auto; border-color: transparent; color: var(--mute); padding: 10px 4px; letter-spacing: .14em; font-size: 11px; }
+  .btn.quiet:hover { color: var(--bone-dim); border-color: transparent; }
+  .btn[disabled] { opacity: .35; cursor: not-allowed; }
+
+  /* ---------- timeline ---------- */
+  .timeline { display: flex; flex-direction: column; gap: 10px; }
+  .timeline-head { display: flex; justify-content: space-between; align-items: baseline; color: var(--mute); }
+  .timeline-head .value { color: var(--gold-bright); font-family: var(--mono); font-size: 13px; letter-spacing: .1em; }
+  .track { position: relative; padding: 2px 0; }
+  input[type="range"] {
+    -webkit-appearance: none; appearance: none;
+    width: 100%; height: 30px; margin: 0; background: transparent; cursor: pointer;
+    display: block;
+  }
+  input[type="range"]::-webkit-slider-runnable-track {
+    height: 1px;
+    background: linear-gradient(90deg, var(--gold-dim), rgba(233, 227, 213, .22));
+  }
+  input[type="range"]::-moz-range-track { height: 1px; background: rgba(233, 227, 213, .22); }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none;
+    width: 13px; height: 13px; margin-top: -6px;
+    border-radius: 50%;
+    background: var(--ink);
+    border: 1px solid var(--gold-bright);
+    box-shadow: 0 0 0 4px rgba(216, 188, 128, .08), 0 0 22px rgba(216, 188, 128, .35);
+    transition: transform .25s ease, background .25s ease;
+  }
+  input[type="range"]:hover::-webkit-slider-thumb { transform: scale(1.18); background: var(--gold-bright); }
+  input[type="range"]::-moz-range-thumb {
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--ink); border: 1px solid var(--gold-bright);
+    box-shadow: 0 0 0 4px rgba(216, 188, 128, .08), 0 0 22px rgba(216, 188, 128, .35);
+  }
+  .scene-labels { display: flex; width: 100%; margin-top: -2px; }
+  .scene-labels .cell {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+    padding-top: 9px;
+    border-top: 1px solid var(--hair);
+    color: var(--mute);
+    font-size: 11px;
+    letter-spacing: .16em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: color .5s ease, border-color .5s ease;
+  }
+  .scene-labels .cell::before {
+    content: "";
+    position: absolute; top: -3px; left: 0;
+    width: 1px; height: 5px;
+    background: var(--gold-dim);
+  }
+  .scene-labels .cell:first-child::before { display: none; }
+  .scene-labels .cell:first-child { overflow: visible; }
+  .scene-labels .cell:last-child { overflow: visible; text-align: right; }
+  .scene-labels .cell.is-current { color: var(--gold-bright); border-top-color: var(--gold); }
+  .scene-labels .cell .num { color: var(--mute); font-family: var(--mono); font-size: 9px; letter-spacing: .08em; margin-right: 6px; }
+  .scene-labels .cell.is-current .num { color: var(--gold); }
+  @media (max-width: 560px) {
+    .scene-labels .cell { font-size: 10px; letter-spacing: .06em; }
+    .scene-labels .cell .num { display: none; }
+  }
+
+  /* ---------- volume / scene ---------- */
+  .volume-row { gap: 10px 16px; }
+  .volume-row label { color: var(--mute); }
+  .volume-row input[type="range"] { width: min(190px, 36vw); height: 26px; }
+  .volume-row output { color: var(--bone-dim); min-width: 42px; }
+  .spacer { flex: 1 1 auto; }
+  select {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: .08em;
+    color: var(--bone-dim);
+    background: var(--ink-2);
+    border: 1px solid var(--hair);
+    padding: 8px 30px 8px 10px;
+    -webkit-appearance: none; appearance: none;
+    background-image: linear-gradient(45deg, transparent 50%, var(--gold) 50%), linear-gradient(135deg, var(--gold) 50%, transparent 50%);
+    background-position: calc(100% - 15px) 50%, calc(100% - 10px) 50%;
+    background-size: 5px 5px, 5px 5px;
+    background-repeat: no-repeat;
+    cursor: pointer;
+  }
+  select:hover { border-color: var(--gold-dim); }
+
+  /* ---------- status ---------- */
+  .status {
+    display: flex; align-items: center; gap: 14px;
+    border: 1px solid var(--hair);
+    background: rgba(13, 12, 10, .6);
+    padding: 13px 16px;
+    min-height: 46px;
+  }
+  .pulse {
+    flex: 0 0 auto;
+    width: 9px; height: 9px; border-radius: 50%;
+    background: var(--mute);
+    box-shadow: 0 0 0 0 rgba(216, 188, 128, 0);
+    transition: background .6s ease, box-shadow .6s ease;
+  }
+  .pulse.is-live {
+    background: var(--gold-bright);
+    animation: breathe 7.5s ease-in-out infinite;
+  }
+  .pulse.is-paused { background: transparent; border: 1px solid var(--gold); animation: none; }
+  @keyframes breathe {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(216, 188, 128, .0), 0 0 10px rgba(216, 188, 128, .25); opacity: .62; }
+    50% { box-shadow: 0 0 0 6px rgba(216, 188, 128, .06), 0 0 22px rgba(216, 188, 128, .5); opacity: 1; }
+  }
+  .status-text { color: var(--bone-dim); font-family: var(--mono); font-size: 11px; letter-spacing: .07em; line-height: 1.9; text-transform: none; overflow-wrap: anywhere; }
+  .status-text b { color: var(--gold-bright); font-weight: 400; }
+  .hint { margin: 0; color: var(--mute); font-size: 12px; letter-spacing: .12em; line-height: 2; }
+
+  .foot { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; color: var(--mute); font-size: 10px; letter-spacing: .2em; }
+  .foot .dot { color: var(--gold); }
+
+  .unsupported .player { opacity: .55; }
+  .fatal { color: var(--gold-bright); }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+  }
+</style>
+</head>
+<body>
+  <main class="stage">
+    <header class="masthead">
+      <div class="moon" aria-hidden="true"></div>
+      <div class="eyebrow">声景研究 · Sound Study</div>
+      <h1>苦昼短</h1>
+      <div class="poet">李贺</div>
+      <p class="epigraph">飞光飞光，劝尔一杯酒。<br>唯见月寒日暖，来煎人寿。</p>
+    </header>
+
+    <section class="player" aria-label="生成式声景控制">
+      <div class="row">
+        <button id="sound-toggle" class="btn primary" type="button" aria-pressed="false">开启声景</button>
+        <button id="pause-toggle" class="btn ghost" type="button" aria-pressed="false">暂停</button>
+        <button id="reset-btn" class="btn ghost" type="button">重历</button>
+        <button id="destroy-btn" class="btn quiet" type="button" title="停止并释放 AudioContext / 节点 / 定时器">释放音频</button>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-head">
+          <span class="mono">全片进度 · Progress</span>
+          <span class="value" id="progress-readout">0.000</span>
+        </div>
+        <div class="track">
+          <input id="progress" type="range" min="0" max="1" step="0.001" value="0" aria-label="全片进度（0 到 1）" aria-valuetext="0.000">
+        </div>
+        <div id="scene-labels" class="scene-labels" aria-hidden="true"></div>
+      </div>
+
+      <div class="row volume-row">
+        <label for="volume" class="mono">音量 · Vol</label>
+        <input id="volume" type="range" min="0" max="100" step="1" value="100" aria-label="音量">
+        <output id="volume-readout" class="mono">100%</output>
+        <span class="spacer"></span>
+        <label for="scene-select" class="mono">幕锁定 · Scene</label>
+        <select id="scene-select" aria-label="手动锁定幕（默认由进度自动推导）"></select>
+      </div>
+
+      <div class="status" role="status" aria-live="polite">
+        <span id="pulse" class="pulse" aria-hidden="true"></span>
+        <span id="status-text" class="status-text">正在初始化…</span>
+      </div>
+
+      <p class="hint">默认静音，无自动播放。首次开启约 2 秒渐入；关闭或暂停约 0.6 秒淡出并挂起音频上下文；页面隐藏时自动挂起。拖动进度即可“搅动”声音——所有层随进度连续变化，不会突然切换。建议佩戴耳机，从低音量开始。</p>
+    </section>
+
+    <footer class="foot">
+      <span>Web Audio · 纯程序化合成 · 无采样 · 无网络</span>
+      <span>KUZHOU AUDIO <span class="dot">·</span> <span id="version">v—</span></span>
+    </footer>
+  </main>
+
+  <script src="../../src/audio.js"></script>
+  <script>
+  (function () {
+    'use strict';
+    var A = window.KuzhouAudio;
+    function $(id) { return document.getElementById(id); }
+    var soundBtn = $('sound-toggle'), pauseBtn = $('pause-toggle'), resetBtn = $('reset-btn'),
+        destroyBtn = $('destroy-btn'), progress = $('progress'), progressOut = $('progress-readout'),
+        sceneLabels = $('scene-labels'), sceneSelect = $('scene-select'), volume = $('volume'),
+        volumeOut = $('volume-readout'), statusText = $('status-text'), pulse = $('pulse'), version = $('version');
+    var state = null;
+
+    if (!A || typeof A.init !== 'function') {
+      statusText.textContent = '未能加载 KuzhouAudio（请检查 ../../src/audio.js 路径）。';
+      soundBtn.disabled = pauseBtn.disabled = resetBtn.disabled = destroyBtn.disabled = true;
+      return;
+    }
+    version.textContent = 'v' + A.version;
+
+    var FALLBACK_SCENES = [
+      { id: 'prologue', label: '序 · 深空', short: '序', num: '', start: 0, end: 0.06 },
+      { id: 'act1', label: '第一幕 · 飞光', short: '飞光', num: 'I', start: 0.06, end: 0.26 },
+      { id: 'act2', label: '第二幕 · 天地', short: '天地', num: 'II', start: 0.26, end: 0.47 },
+      { id: 'act3', label: '第三幕 · 煎人寿', short: '煎人寿', num: 'III', start: 0.47, end: 0.79 },
+      { id: 'act4', label: '第四幕 · 命运', short: '命运', num: 'IV', start: 0.79, end: 0.95 },
+      { id: 'epilogue', label: '尾声', short: '尾声', num: '', start: 0.95, end: 1 }
+    ];
+    var SHORT = { prologue: '序', act1: '飞光', act2: '天地', act3: '煎人寿', act4: '命运', epilogue: '尾声' };
+    var NUM = { prologue: '0', act1: 'I', act2: 'II', act3: 'III', act4: 'IV', epilogue: '—' };
+    var scenes = (A.__test && A.__test.scenes) || FALLBACK_SCENES;
+
+    // 幕刻度：宽度与幕时长成比例
+    scenes.forEach(function (s) {
+      var cell = document.createElement('span');
+      cell.className = 'cell';
+      cell.dataset.scene = s.id;
+      cell.style.flexGrow = String(Math.max(0.0001, s.end - s.start));
+      cell.style.flexBasis = '0';
+      var n = document.createElement('span');
+      n.className = 'num';
+      n.textContent = NUM[s.id] || '';
+      cell.appendChild(n);
+      cell.appendChild(document.createTextNode(SHORT[s.id] || s.id));
+      cell.title = s.label + ' · ' + s.start.toFixed(2) + '–' + s.end.toFixed(2);
+      sceneLabels.appendChild(cell);
+    });
+    // 幕锁定下拉
+    var optAuto = document.createElement('option');
+    optAuto.value = 'auto'; optAuto.textContent = '自动（由进度推导）';
+    sceneSelect.appendChild(optAuto);
+    scenes.forEach(function (s) {
+      var o = document.createElement('option');
+      o.value = s.id; o.textContent = s.label + '  [' + s.start.toFixed(2) + '–' + s.end.toFixed(2) + ']';
+      sceneSelect.appendChild(o);
+    });
+
+    function setCurrentSceneCell(id) {
+      var cells = sceneLabels.children;
+      for (var i = 0; i < cells.length; i++) {
+        cells[i].classList.toggle('is-current', cells[i].dataset.scene === id);
+      }
+    }
+
+    function statusLine(s) {
+      var mode;
+      if (!s.enabled) mode = '静默';
+      else if (s.paused) mode = '已暂停';
+      else if (s.audible) mode = '鸣响中';
+      else mode = '待唤醒';
+      var ctxTxt = s.contextState === 'none' ? '未创建' : s.contextState;
+      var sceneTxt = (SHORT[s.scene] || s.scene) + (s.sceneOverride ? '（锁定）' : '（自动）');
+      return '声景 <b>' + mode + '</b> · AudioContext <b>' + ctxTxt + '</b> · 当前幕 <b>' + sceneTxt +
+             '</b> · p <b>' + s.progress.toFixed(3) + '</b> · 有效形状进度 <b>' + s.effectiveProgress.toFixed(3) +
+             '</b> · 音量 <b>' + Math.round(s.volume * 100) + '%</b>';
+    }
+
+    function sync(s) {
+      state = s;
+      var on = !!s.enabled;
+      soundBtn.classList.toggle('is-on', on);
+      soundBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      soundBtn.textContent = on ? '静音' : '开启声景';
+      soundBtn.setAttribute('aria-label', on ? '关闭声景' : '开启声景');
+      pauseBtn.textContent = s.paused ? '继续' : '暂停';
+      pauseBtn.setAttribute('aria-pressed', s.paused ? 'true' : 'false');
+      pauseBtn.setAttribute('aria-label', s.paused ? '继续播放声音' : '暂停声音');
+      pulse.classList.toggle('is-live', !!s.audible);
+      pulse.classList.toggle('is-paused', on && s.paused);
+      statusText.innerHTML = statusLine(s);
+      setCurrentSceneCell(s.scene);
+      sceneSelect.value = s.sceneOverride || 'auto';
+      if (s.volume !== undefined) {
+        var pct = Math.round(s.volume * 100);
+        if (String(volume.value) !== String(pct)) { volume.value = String(pct); }
+        volumeOut.textContent = pct + '%';
+      }
+      document.body.classList.toggle('unsupported', !s.supported);
+      if (!s.supported) {
+        soundBtn.disabled = true;
+        statusText.innerHTML = '<span class="fatal">此浏览器不支持 Web Audio</span> —— 声景将保持静默。';
+      } else {
+        soundBtn.disabled = false;
+      }
+    }
+
+    // ---- events ----
+    soundBtn.addEventListener('click', function () {
+      var s = A.getState();
+      if (s.enabled) {
+        A.toggle();                       // 关闭：淡出 + suspend
+      } else {
+        if (s.paused) A.setPaused(false); // 若之前处于暂停，先解除暂停
+        A.toggle();                       // 首次开启：必须在手势回调内同步调用
+      }
+    });
+
+    pauseBtn.addEventListener('click', function () {
+      A.setPaused(!A.getState().paused);
+    });
+
+    resetBtn.addEventListener('click', function () {
+      progress.value = '0';
+      progressOut.textContent = '0.000';
+      progress.setAttribute('aria-valuetext', '0.000');
+      A.reset();
+      var s = A.getState();
+      sync(s);
+    });
+
+    destroyBtn.addEventListener('click', function () {
+      A.destroy().then(function () {
+        progress.value = '0';
+        progressOut.textContent = '0.000';
+        A.init().then(function () { sync(A.getState()); });
+      });
+    });
+
+    progress.addEventListener('input', function () {
+      var p = Number(progress.value);
+      progressOut.textContent = p.toFixed(3);
+      progress.setAttribute('aria-valuetext', p.toFixed(3));
+      A.setProgress(p);
+    });
+
+    volume.addEventListener('input', function () {
+      var pct = Number(volume.value);
+      volumeOut.textContent = pct + '%';
+      A.setVolume(pct / 100);
+    });
+
+    sceneSelect.addEventListener('change', function () {
+      var v = sceneSelect.value;
+      A.setScene(v === 'auto' ? null : v);
+    });
+
+    // ---- boot ----
+    A.onStateChange(sync);
+    A.init().then(function () {
+      sync(A.getState());
+    });
+
+    // 调试接口（供 QA / 自动化使用）
+    window.__audioPage = {
+      audio: A,
+      selectors: {
+        soundToggle: '#sound-toggle',
+        pauseToggle: '#pause-toggle',
+        reset: '#reset-btn',
+        destroy: '#destroy-btn',
+        progress: '#progress',
+        volume: '#volume',
+        sceneSelect: '#scene-select',
+        status: '#status-text',
+        pulse: '#pulse'
+      },
+      getState: function () { return A.getState(); },
+      setProgress: function (p) {
+        progress.value = String(p);
+        progress.dispatchEvent(new Event('input', { bubbles: true }));
+      },
+      setScene: function (id) {
+        sceneSelect.value = id || 'auto';
+        sceneSelect.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+    };
+  })();
+  </script>
+</body>
+</html>

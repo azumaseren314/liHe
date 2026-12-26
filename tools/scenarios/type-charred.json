@@ -1,0 +1,22 @@
+{
+  "baseUrl": "http://127.0.0.1:4173/prototype/type/charred.html",
+  "outDir": "qa/shots/proto/type/charred",
+  "prefix": "charred",
+  "viaUrl": true,
+  "defaults": {
+    "viewport": "1440x900",
+    "dpr": 1,
+    "wait": 900,
+    "eval": [
+      "document.documentElement.dataset.ready",
+      "window.__megaState",
+      "document.getElementById('badge') && document.getElementById('badge').textContent",
+      "JSON.stringify((window.__qa && window.__qa.ctx || []).map(c => ({ t: c.type, ok: c.ok, renderer: c.renderer && String(c.renderer).slice(0, 90) })))"
+    ]
+  },
+  "scenarios": [
+    { "tag": "d", "progresses": [0.612, 0.640, 0.665, 0.675, 0.695, 0.725, 0.740, 0.752, 0.762, 0.770, 0.780, 0.786, 0.787] },
+    { "tag": "m", "viewport": "390x844", "mobile": true, "progresses": [0.695, 0.770] },
+    { "tag": "w", "viewport": "1920x1080", "wait": 1100, "progresses": [0.695] }
+  ]
+}

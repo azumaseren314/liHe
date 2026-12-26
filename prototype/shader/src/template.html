@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="李贺《苦昼短》{{TITLE}} — 原生 WebGL2 着色器场景原型（自包含、离线可运行）">
+<title>苦昼短 · {{TITLE}} — 着色器原型</title>
+<style>
+{{CSS}}
+</style>
+</head>
+<body data-act="{{ACT}}">
+<canvas id="stage" role="img" aria-label="李贺《苦昼短》{{TITLE}} 的 WebGL2 场景：{{ARIA}}"></canvas>
+<div id="guides" hidden aria-hidden="true"></div>
+
+<div id="panel" role="region" aria-label="原型控制面板">
+  <div class="phead">
+    <div class="ptitle">{{TITLE}}<small>shader prototype</small></div>
+    <button id="ptoggle" class="ptoggle" type="button" aria-expanded="true" aria-label="展开或收起控制面板">收起</button>
+  </div>
+  <div class="pbody">
+    <div class="prow">
+      <label for="pslider">幕内进度 p</label>
+      <input id="pslider" type="range" min="0" max="1" step="0.001" value="{{DEFAULT_P}}" aria-label="幕内进度 p">
+      <span class="pval" id="pval">{{DEFAULT_P}}</span>
+    </div>
+    <div class="pbtns">
+      <button id="pauseBtn" class="pbtn" type="button" aria-pressed="false">暂停时间</button>
+      <button id="autoBtn" class="pbtn" type="button" aria-pressed="false" title="让 p 自动走完这一幕">自动推进</button>
+      <button id="resetBtn" class="pbtn" type="button" title="把冷灯/视差归回画面中心">光标归中</button>
+      <select id="qsel" class="pbtn" aria-label="画质档位">
+        <option value="low">低画质</option>
+        <option value="med">中画质</option>
+        <option value="high">高画质</option>
+      </select>
+      {{LINK}}
+    </div>
+    <div class="phint">鼠标 / 触摸 = 冷灯与视差 · 空格 暂停 · ←/→ 微调 p · H 隐藏面板 · D 调试<br>静帧：?p=0.625&amp;still=1&amp;ui=0&amp;q=high · 辅助线：?guides=1</div>
+  </div>
+</div>
+
+<div id="dbg" hidden aria-hidden="true"></div>
+
+<div id="fallback" hidden>
+  <h1>苦昼短 · {{TITLE}}</h1>
+  <p id="fbmsg">此浏览器无法呈现 WebGL2 着色器场景。</p>
+  <p>本页为纯原生 WebGL2 场景，不加载任何外部资源。请使用较新的 Chrome / Edge / Firefox / Safari，或在支持 WebGL2 的环境中打开。</p>
+  <pre id="fbpre"></pre>
+</div>
+
+<script id="frag" type="x-shader/x-fragment">{{FRAG}}
+</script>
+<script>
+window.__PROTO__ = { act: {{ACT}}, title: "{{TITLE}}", defaultP: {{DEFAULT_P}} };
+</script>
+<script>
+{{PLAYER_JS}}
+</script>
+</body>
+</html>

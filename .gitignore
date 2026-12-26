@@ -1,0 +1,4 @@
+﻿_scratch/
+qa/logs/
+qa/tmp-*.json
+**/*.log

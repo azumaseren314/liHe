@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="zh-Hans" data-ready="0" data-mega-state="idle">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#050404">
+<title>巨型「煎人寿」· 灼烙叠层测试 — 苦昼短</title>
+<style>
+  @font-face {
+    font-family: "KZSerifHeavy";
+    src: local("Source Han Serif SC Heavy"), local("SourceHanSerifSC-Heavy"),
+         url("../../assets/SourceHanSerifSC-Heavy.ttf") format("truetype");
+    font-weight: 900; font-style: normal; font-display: swap;
+  }
+  :root {
+    --ink: #060505;
+    --bone: #e7d3a7;
+    --ash: #8d8578;
+    --ember: #c97a3e;
+    --line: rgba(231, 211, 167, .16);
+    --mono: ui-monospace, "SFMono-Regular", "Cascadia Mono", "Consolas", "Menlo", monospace;
+    --serif: "Noto Serif SC", "Songti SC", "STSong", "Source Han Serif SC", "SimSun", serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--ink); color: var(--bone); }
+  body { overflow: hidden; font-family: var(--serif); -webkit-font-smoothing: antialiased; }
+  body::before {
+    content: ""; position: fixed; inset: 0; pointer-events: none;
+    background:
+      radial-gradient(120% 90% at 50% 42%, rgba(38, 24, 16, .22), transparent 62%),
+      radial-gradient(90% 70% at 50% 46%, transparent 52%, rgba(0, 0, 0, .72) 100%);
+    z-index: 0;
+  }
+  /* WebGL overlay: transparent, fixed, above everything except UI */
+  #mega-gl { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
+
+  /* DOM fallback giant (also the readable / a11y source). Hidden once WebGL is ready. */
+  .mega { position: fixed; z-index: 2; pointer-events: none; user-select: none; }
+  .mega__row { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; }
+  .mega__ch {
+    font-family: "KZSerifHeavy", "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
+    font-weight: 900; line-height: 1; color: var(--bone);
+    display: inline-block; width: 1em; height: 1em; text-align: center;
+    will-change: opacity, color;
+  }
+  .mega__glyph { display: inline-block; }
+
+  /* dev guides (?guides=1) */
+  .guides { display: none; position: fixed; inset: 0; pointer-events: none; z-index: 5; font-family: var(--mono); font-size: 10px; letter-spacing: .12em; color: rgba(231, 211, 167, .72); }
+  body.guides-on .guides { display: block; }
+  .guides__safe { position: absolute; left: 25%; right: 25%; top: 67%; height: 24%; border-top: 1px dashed rgba(201, 122, 62, .55); border-bottom: 1px dashed rgba(201, 122, 62, .55); }
+  .guides__safe::after { content: "字面安全区 y 67–91% · x 25–75%"; position: absolute; left: 0; top: -16px; white-space: nowrap; }
+  .guides__quad { position: absolute; border: 1px dashed rgba(141, 133, 120, .45); }
+  .guides__quad::after { content: "glyph quad (含 0.16em pad)"; position: absolute; left: 0; bottom: -15px; white-space: nowrap; }
+  .guides__mid { position: absolute; left: 0; right: 0; top: 79%; border-top: 1px dotted rgba(141, 133, 120, .35); }
+  .guides__mid::after { content: "ink centre 79%"; position: absolute; right: 12px; top: -14px; color: rgba(141, 133, 120, .7); }
+
+  /* page chrome */
+  .top {
+    position: fixed; z-index: 8; top: 0; left: 0; right: 0;
+    padding: calc(16px + env(safe-area-inset-top)) 22px 0;
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 16px;
+    pointer-events: none;
+  }
+  .top__kicker { font-family: var(--mono); font-size: 10px; letter-spacing: .22em; text-transform: uppercase; color: rgba(231, 211, 167, .55); }
+  .top__title { margin-top: 8px; font-family: "KZSerifHeavy", "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif; font-weight: 900; font-size: 22px; letter-spacing: .32em; color: rgba(231, 211, 167, .9); }
+  .top__title small { font-family: var(--mono); font-weight: 400; font-size: 10px; letter-spacing: .2em; color: rgba(141, 133, 120, .8); margin-left: 10px; }
+  .badge {
+    font-family: var(--mono); font-size: 10px; letter-spacing: .16em; line-height: 1.6;
+    color: rgba(141, 133, 120, .85); text-align: right; white-space: nowrap;
+  }
+  .badge b { color: var(--ember); font-weight: 500; }
+
+  .dock {
+    position: fixed; z-index: 9; left: 0; right: 0; bottom: 0;
+    padding: 0 22px calc(16px + env(safe-area-inset-bottom));
+    display: flex; flex-direction: column; gap: 10px;
+    background: linear-gradient(to top, rgba(5, 4, 4, .9), rgba(5, 4, 4, 0));
+    transition: opacity .25s ease;
+  }
+  body.still .dock { opacity: 0; pointer-events: none; }
+  body.still .top { opacity: .55; }
+  .dock__row { display: flex; align-items: center; gap: 14px; font-family: var(--mono); font-size: 10px; letter-spacing: .14em; color: rgba(141, 133, 120, .9); }
+  .dock__row .spacer { flex: 1; }
+  .play {
+    appearance: none; background: none; border: 1px solid rgba(231, 211, 167, .22); color: rgba(231, 211, 167, .82);
+    font-family: var(--mono); font-size: 10px; letter-spacing: .16em; padding: 9px 12px; min-height: 34px; cursor: pointer;
+  }
+  .play:hover, .play:focus-visible { border-color: rgba(201, 122, 62, .7); color: var(--bone); outline: none; }
+  .dock__num { font-variant-numeric: tabular-nums; color: var(--bone); min-width: 58px; text-align: right; }
+  .dock__phase { color: rgba(201, 122, 62, .9); min-width: 92px; }
+  input[type=range] {
+    -webkit-appearance: none; appearance: none; flex: 1; height: 24px; background: transparent; cursor: ew-resize;
+  }
+  input[type=range]::-webkit-slider-runnable-track { height: 1px; background: rgba(231, 211, 167, .22); }
+  input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none; width: 11px; height: 11px; margin-top: -5px; border-radius: 50%;
+    background: var(--ember); box-shadow: 0 0 10px rgba(201, 122, 62, .55);
+  }
+  input[type=range]::-moz-range-track { height: 1px; background: rgba(231, 211, 167, .22); }
+  input[type=range]::-moz-range-thumb { width: 11px; height: 11px; border: 0; border-radius: 50%; background: var(--ember); }
+  .marks { position: relative; height: 16px; margin: 0 4px; font-family: var(--mono); font-size: 9px; letter-spacing: .06em; color: rgba(141, 133, 120, .7); }
+  .marks i { position: absolute; top: 6px; width: 1px; height: 5px; background: rgba(231, 211, 167, .28); }
+  .marks span { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  @media (max-width: 620px) {
+    .top { padding: calc(12px + env(safe-area-inset-top)) 14px 0; }
+    .top__title { font-size: 17px; }
+    .top__title small { display: block; margin: 6px 0 0; }
+    .badge { font-size: 9px; }
+    .dock { padding: 0 14px calc(12px + env(safe-area-inset-bottom)); gap: 8px; }
+    .dock__row { gap: 10px; font-size: 9px; }
+    .dock__phase { display: none; }
+    .marks span { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .dock { transition: none; }
+  }
+</style>
+</head>
+<body>
+  <div class="top">
+    <div>
+      <div class="top__kicker">Act III · Frying a Life · Mega overlay</div>
+      <div class="top__title">煎人寿<small>灼烙叠层 / 透明叠加</small></div>
+    </div>
+    <div class="badge" id="badge">WEBGL · <b>…</b><br><span id="badge2">building SDF</span></div>
+  </div>
+
+  <!-- 可读 DOM / 回退（WebGL 就绪后由模块隐藏） -->
+  <div class="mega" id="mega" data-mega aria-hidden="true">
+    <div class="mega__row">
+      <span class="mega__ch" data-ch="煎" data-i="0"><span class="mega__glyph">煎</span></span>
+      <span class="mega__ch" data-ch="人" data-i="1"><span class="mega__glyph">人</span></span>
+      <span class="mega__ch" data-ch="寿" data-i="2"><span class="mega__glyph">寿</span></span>
+    </div>
+  </div>
+
+  <!-- 透明 WebGL 叠加层：只画巨字、灼缝、余烬；不画日/月/池/蜡 -->
+  <canvas id="mega-gl" aria-hidden="true"></canvas>
+
+  <div class="guides" aria-hidden="true">
+    <div class="guides__safe"></div>
+    <div class="guides__quad" id="guideQuad"></div>
+    <div class="guides__mid"></div>
+  </div>
+
+  <div class="dock" id="dock">
+    <div class="marks" id="marks"></div>
+    <div class="dock__row">
+      <button class="play" id="play" type="button" aria-label="播放 / 暂停演示">▶ 播放</button>
+      <input id="scrub" type="range" min="0.590" max="0.795" step="0.0005" value="0.660" aria-label="全局进度 p">
+      <span class="dock__num" id="num">p 0.660</span>
+      <span class="dock__phase" id="phase"></span>
+    </div>
+  </div>
+
+  <div class="sr-only" aria-live="polite" id="live"></div>
+
+  <script src="js/kuzhou-mega.js"></script>
+  <script>
+  (function () {
+    'use strict';
+    var qs = new URLSearchParams(location.search);
+    var still = qs.has('still') || qs.get('still') === '1';
+    var guides = qs.get('guides') === '1';
+    var q = qs.get('q') === 'low' ? 'low' : 'high';
+    var fxOn = qs.get('fx') !== '0';
+    var p = qs.has('p') ? parseFloat(qs.get('p')) : 0.660;
+    if (!isFinite(p)) p = 0.660;
+    p = Math.min(0.80, Math.max(0.59, p));
+    if (still) document.body.classList.add('still');
+    if (guides) document.body.classList.add('guides-on');
+
+    var scrub = document.getElementById('scrub');
+    var num = document.getElementById('num');
+    var phase = document.getElementById('phase');
+    var play = document.getElementById('play');
+    var badge = document.getElementById('badge');
+    var badge2 = document.getElementById('badge2');
+    var marks = document.getElementById('marks');
+    var guideQuad = document.getElementById('guideQuad');
+
+    // timeline marks
+    [[0.600, '煎'], [0.628, '人'], [0.655, '寿'], [0.675, '可读'], [0.715, '炭化'], [0.760, '灬余烬'], [0.790, '归烬']].forEach(function (m) {
+      var i = document.createElement('i');
+      i.style.left = ((m[0] - 0.590) / (0.795 - 0.590) * 100) + '%';
+      marks.appendChild(i);
+      var s = document.createElement('span');
+      s.textContent = m[1] + ' ' + m[0].toFixed(3);
+      s.style.left = ((m[0] - 0.590) / (0.795 - 0.590) * 100) + '%';
+      marks.appendChild(s);
+    });
+
+    function phaseName(p) {
+      if (p < 0.600) return '静候';
+      if (p < 0.675) return '点燃';
+      if (p < 0.715) return '可读窗';
+      if (p < 0.760) return '炭化';
+      if (p < 0.776) return '灬余烬';
+      return '归烬';
+    }
+    function paintUI() {
+      num.textContent = 'p ' + p.toFixed(3);
+      phase.textContent = phaseName(p);
+      scrub.value = p.toFixed(4);
+    }
+
+    var mega = window.KuzhouMega;
+    if (!mega) {
+      badge.textContent = 'MODULE MISSING';
+      document.documentElement.dataset.ready = '1';
+      return;
+    }
+    mega.init('#mega-gl', {
+      dom: '#mega', quality: q, fx: fxOn, layoutDom: true, hideDom: true, paused: true,
+      forceDom: qs.get('dom') === '1'
+    });
+    mega.setPaused(true);
+    mega.setProgress(p);
+    paintUI();
+
+    function updateGuides() {
+      var L = mega.getLayout();
+      if (!L) return;
+      guideQuad.style.left = L.x + 'px'; guideQuad.style.top = L.y + 'px';
+      guideQuad.style.width = L.w + 'px'; guideQuad.style.height = L.h + 'px';
+    }
+
+    // interactive scrub / play (disabled when ?still=1)
+    if (!still) {
+      scrub.addEventListener('input', function () {
+        p = parseFloat(scrub.value);
+        mega.setProgress(p);
+        paintUI();
+      });
+      var playing = false, last = 0, raf = 0;
+      var IDLE = 0.011; // p per second — 约 18s 播完 0.59→0.79
+      function tick(ts) {
+        if (!playing) return;
+        if (!last) last = ts;
+        var dt = Math.min(0.05, (ts - last) / 1000); last = ts;
+        p = Math.min(0.795, p + dt * IDLE);
+        mega.setProgress(p);
+        paintUI();
+        if (p >= 0.795) { playing = false; play.textContent = '↺ 重播'; return; }
+        raf = requestAnimationFrame(tick);
+      }
+      play.addEventListener('click', function () {
+        if (playing) { playing = false; cancelAnimationFrame(raf); play.textContent = '▶ 播放'; return; }
+        if (p >= 0.794) p = 0.590;
+        playing = true; last = 0; play.textContent = '❚❚ 暂停'; raf = requestAnimationFrame(tick);
+      });
+      // keep the module's internal clock running for the subtle seam drift
+      mega.setPaused(false);
+      window.addEventListener('keydown', function (e) {
+        if (e.code === 'Space' && e.target === document.body) { e.preventDefault(); play.click(); }
+      });
+    }
+
+    // wait for SDF build + fonts, then flag ready for QA
+    mega.whenReady().then(function (res) {
+      updateGuides();
+      window.addEventListener('resize', function () { setTimeout(updateGuides, 60); });
+      var st = mega.state;
+      badge.innerHTML = (res.mode === 'webgl' ? 'WEBGL2' : 'DOM 回退') + ' · <b>' + (res.mode === 'webgl' ? 'SDF ' + st.buildMs + 'ms' : 'fallback') + '</b><br><span id="badge2">dots ' + st.dotsFound + ' · ' + (st.layout ? ('fs ' + Math.round(st.layout.fs) + 'px' + (st.layout.portrait ? ' · portrait' : '')) : '') + '</span>';
+      document.documentElement.dataset.megaMode = res.mode;
+      // force one paint after module render
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          document.documentElement.dataset.ready = '1';
+          window.__ready = true;
+          window.__megaState = st;
+        });
+      });
+    }).catch(function (err) {
+      badge.textContent = 'ERROR: ' + err;
+      document.documentElement.dataset.ready = '1';
+      window.__ready = true;
+    });
+    window.__mega = mega;
+    window.__setP = function (v) { p = Math.min(0.80, Math.max(0.59, +v)); mega.setProgress(p); paintUI(); };
+  })();
+  </script>
+</body>
+</html>

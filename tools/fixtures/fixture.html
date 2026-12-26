@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="zh-CN" data-act="0" data-progress="0" data-paused="false" data-ready="0" data-webgl="ok" data-glossary="closed" data-sound="off">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>苦昼短 · QA Fixture</title>
+<style>
+  :root { color-scheme: dark; }
+  html, body { margin: 0; background: #000; color: #e8e2d6; font-family: "Noto Serif SC", "Songti SC", "SimSun", serif; }
+  html { scrollbar-width: none; }
+  html::-webkit-scrollbar { display: none; }
+  #gl { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; z-index: 0; }
+  #spacer { height: 600vh; }
+  main { position: relative; z-index: 1; }
+  .panel { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; z-index: 2; padding: 8vw; box-sizing: border-box; }
+  .act { position: absolute; max-width: min(92vw, 900px); opacity: 0; transition: opacity .5s ease; text-align: center; }
+  .act.on { opacity: 1; }
+  .act h2 { font-size: clamp(28px, 7vw, 96px); font-weight: 900; margin: 0 0 .3em; letter-spacing: .12em; color: #f2ead9; text-shadow: 0 0 24px #000, 0 2px 2px #000; }
+  .act p { font-size: clamp(16px, 2.2vw, 28px); line-height: 1.9; margin: 0; letter-spacing: .08em; text-shadow: 0 0 16px #000; }
+  #ui { position: fixed; top: 16px; right: 16px; z-index: 10; display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+  button { font: inherit; font-size: 13px; letter-spacing: .1em; color: #d9d2c4; background: rgba(10,9,8,.65); border: 1px solid rgba(190,160,110,.45); padding: 9px 14px; cursor: pointer; min-height: 36px; }
+  button:hover { border-color: #c9a86a; color: #fff; }
+  button:focus-visible { outline: 2px solid #e0b96a; outline-offset: 3px; }
+  button[aria-pressed="true"] { background: rgba(120, 40, 20, .55); border-color: #c0603a; }
+  #glossary { position: fixed; z-index: 20; right: 16px; bottom: 16px; width: min(420px, calc(100vw - 32px)); max-height: 60vh; overflow: auto; background: rgba(8,7,6,.96); border: 1px solid rgba(190,160,110,.4); padding: 20px; box-sizing: border-box; }
+  #glossary[hidden] { display: none; }
+  #glossary h2 { margin: 0 0 12px; font-size: 18px; letter-spacing: .2em; color: #d8b878; }
+  #glossary p { margin: 0 0 10px; font-size: 14px; line-height: 1.8; color: #cfc8ba; }
+  #hint { position: fixed; left: 16px; bottom: 16px; z-index: 10; font-size: 12px; color: #8e887c; letter-spacing: .08em; }
+  #hint kbd { border: 1px solid #555; padding: 1px 5px; border-radius: 2px; }
+  #actName { position: fixed; left: 50%; top: 14px; transform: translateX(-50%); z-index: 10; font-size: 12px; letter-spacing: .35em; color: #b7a98d; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  body.fallback #gl { display: none; }
+  body.fallback { background: radial-gradient(ellipse at 50% 35%, #24130c 0%, #070504 55%, #000 100%); }
+  @media (prefers-reduced-motion: reduce) { .act { transition: none; } }
+</style>
+</head>
+<body>
+<canvas id="gl" role="img" aria-label="模拟日月煎人寿的抽象光影（QA fixture）"></canvas>
+<div id="spacer" aria-hidden="true"></div>
+<div id="actName" aria-hidden="true">序</div>
+<main>
+  <section class="panel" data-act="0" aria-label="序章">
+    <div class="act on"><h1>苦昼短</h1><p>李贺</p></div>
+  </section>
+  <section class="panel" data-act="1" aria-label="第一幕">
+    <div class="act"><h2>飞光飞光</h2><p>劝尔一杯酒。</p></div>
+  </section>
+  <section class="panel" data-act="2" aria-label="第二幕">
+    <div class="act"><h2>吾不识青天高</h2><p>黄地厚。</p></div>
+  </section>
+  <section class="panel" data-act="3" aria-label="第三幕">
+    <div class="act"><h2>煎人寿</h2><p>唯见月寒日暖，来煎人寿。</p></div>
+  </section>
+  <section class="panel" data-act="4" aria-label="第四幕">
+    <div class="act"><h2>神君何在</h2><p>食熊则肥，食蛙则瘦。太一安有？</p></div>
+  </section>
+</main>
+<div id="ui" role="toolbar" aria-label="控制">
+  <button id="btn-pause" type="button" aria-pressed="false" aria-keyshortcuts="P">暂停</button>
+  <button id="btn-replay" type="button" aria-keyshortcuts="R">重历</button>
+  <button id="btn-glossary" type="button" aria-expanded="false" aria-controls="glossary" aria-keyshortcuts="G">释文</button>
+  <button id="btn-sound" type="button" aria-pressed="false" aria-keyshortcuts="M">声音</button>
+</div>
+<aside id="glossary" role="dialog" aria-modal="false" aria-label="释文" hidden>
+  <h2>释文</h2>
+  <p>飞光：指日光、时光。劝尔一杯酒：邀时光共饮。</p>
+  <p>煎人寿：日月如炉火，煎耗人的寿命。</p>
+  <button id="btn-glossary-close" type="button">关闭释文</button>
+</aside>
+<div id="hint">空格/点击 暂停 · <kbd>P</kbd> 暂停 <kbd>R</kbd> 重历 <kbd>G</kbd> 释文 <kbd>M</kbd> 声音</div>
+<div id="live" class="sr" role="status" aria-live="polite"></div>
+<script>
+(() => {
+  const $ = (s) => document.querySelector(s);
+  const root = document.documentElement;
+  const params = new URLSearchParams(location.search);
+  if (params.get('bug') === '1') { console.error('QA fixture deliberate console error'); setTimeout(() => { throw new Error('QA fixture deliberate uncaught error'); }, 300); }
+  if (params.get('external') === '1') { const i = new Image(); i.src = 'https://example.invalid/pixel.png'; }
+  const acts = [
+    { start: 0.00, name: '序' }, { start: 0.10, name: '一 · 飞光' }, { start: 0.28, name: '二 · 青天黄地' },
+    { start: 0.48, name: '三 · 煎人寿' }, { start: 0.74, name: '四 · 神君何在' }, { start: 0.94, name: '尾声' },
+  ];
+  const state = { p: 0, act: 0, paused: false, soundOn: false, glossaryOpen: false, ready: false, webgl: 'ok', mouseX: 0, mouseY: 0, t: 0 };
+  let audioCtx = null, gain = null;
+  let startTime = performance.now();
+  let rafCount = 0;
+
+  // --- WebGL2 simple animated scene (falls back gracefully) ---------------
+  const canvas = $('#gl');
+  const gl = (() => { try { return canvas.getContext('webgl2', { antialias: false, powerPreference: 'high-performance' }); } catch (e) { return null; } })();
+  let prog = null, uniforms = {};
+  if (gl) {
+    const vs = `#version 300 es
+      in vec2 a; void main(){ gl_Position = vec4(a, 0.0, 1.0); }`;
+    const fs = `#version 300 es
+      precision highp float;
+      out vec4 o; uniform vec2 uRes; uniform float uP; uniform float uT; uniform vec2 uM;
+      float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+      float noise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.0-2.0*f);
+        return mix(mix(hash(i), hash(i+vec2(1,0)), f.x), mix(hash(i+vec2(0,1)), hash(i+vec2(1,1)), f.x), f.y); }
+      float fbm(vec2 p){ float v = 0.0, a = 0.5; for (int i = 0; i < 5; i++) { v += a*noise(p); p *= 2.03; a *= 0.5; } return v; }
+      void main(){
+        vec2 uv = (gl_FragCoord.xy - 0.5*uRes) / uRes.y;
+        uv += uM * 0.04;
+        float r = length(uv);
+        float sun = smoothstep(0.55, 0.05, r + 0.15*fbm(uv*3.0 + uT*0.1));
+        float moon = smoothstep(0.35, 0.02, length(uv - vec2(0.45, 0.18)));
+        vec3 col = vec3(0.012, 0.008, 0.006);
+        col += vec3(0.85, 0.36, 0.08) * sun * (0.35 + 0.55 * uP) * (0.75 + 0.25*fbm(uv*6.0 - uT*0.2));
+        col += vec3(0.62, 0.68, 0.78) * moon * 0.45;
+        col *= smoothstep(1.15, 0.25, r);
+        col += 0.02 * hash(gl_FragCoord.xy + uT);
+        o = vec4(col, 1.0);
+      }`;
+    const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) { console.warn(gl.getShaderInfoLog(s)); return null; } return s; };
+    const v = sh(gl.VERTEX_SHADER, vs), f = sh(gl.FRAGMENT_SHADER, fs);
+    if (v && f) {
+      prog = gl.createProgram(); gl.attachShader(prog, v); gl.attachShader(prog, f); gl.linkProgram(prog);
+      if (gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+        gl.useProgram(prog);
+        const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 3,-1, -1,3]), gl.STATIC_DRAW);
+        const loc = gl.getAttribLocation(prog, 'a'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+        for (const n of ['uRes', 'uP', 'uT', 'uM']) uniforms[n] = gl.getUniformLocation(prog, n);
+      } else prog = null;
+    }
+  } else {
+    state.webgl = 'fallback'; root.dataset.webgl = 'fallback'; document.body.classList.add('fallback');
+  }
+  function draw() {
+    if (!gl || !prog) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = Math.max(1, Math.round(innerWidth * dpr)), h = Math.max(1, Math.round(innerHeight * dpr));
+    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+    gl.viewport(0, 0, w, h);
+    gl.useProgram(prog);
+    gl.uniform2f(uniforms.uRes, w, h);
+    gl.uniform1f(uniforms.uP, state.p);
+    gl.uniform1f(uniforms.uT, state.t);
+    gl.uniform2f(uniforms.uM, state.mouseX, state.mouseY);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+
+  // --- state sync -----------------------------------------------------------
+  function actFor(p) { let i = 0; for (let k = 0; k < acts.length; k++) if (p >= acts[k].start) i = k; return i; }
+  function sync(silent) {
+    const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+    state.p = Math.max(0, Math.min(1, scrollY / max));
+    state.act = actFor(state.p);
+    root.dataset.act = String(state.p >= 0.74 ? 4 : state.p >= 0.48 ? 3 : state.p >= 0.28 ? 2 : state.p >= 0.10 ? 1 : 0);
+    root.dataset.progress = state.p.toFixed(4);
+    root.dataset.paused = String(state.paused);
+    root.dataset.glossary = state.glossaryOpen ? 'open' : 'closed';
+    root.dataset.sound = state.soundOn ? 'on' : 'off';
+    document.querySelectorAll('.panel').forEach((el) => {
+      const a = Number(el.dataset.act);
+      el.querySelector('.act').classList.toggle('on', a === (state.p >= 0.94 ? 4 : Number(root.dataset.act)));
+    });
+    $('#actName').textContent = acts[state.act]?.name || '';
+    if (!silent) $('#live').textContent = `进入${acts[state.act]?.name || ''}`;
+  }
+  function render() { draw(); }
+
+  // --- rAF loop: paused / reduced-motion stops continuous rendering ---------
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  function loop(now) {
+    rafCount++;
+    if (!state.paused && !reduced.matches) {
+      state.t = (now - startTime) / 1000;
+      draw();
+    }
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+
+  // --- controls ------------------------------------------------------------
+  const btnPause = $('#btn-pause'), btnReplay = $('#btn-replay'), btnGlossary = $('#btn-glossary'), btnSound = $('#btn-sound');
+  function setPaused(v) {
+    state.paused = v;
+    root.dataset.paused = String(v);
+    root.style.overflow = v ? 'hidden' : '';
+    btnPause.setAttribute('aria-pressed', String(v));
+    btnPause.textContent = v ? '继续' : '暂停';
+    $('#live').textContent = v ? '已暂停' : '继续播放';
+    if (v) draw();
+  }
+  btnPause.addEventListener('click', () => setPaused(!state.paused));
+  function setProgress(p) {
+    p = Math.max(0, Math.min(1, Number(p)));
+    const max = Math.max(0, document.documentElement.scrollHeight - innerHeight);
+    window.scrollTo(0, Math.round(p * max));
+    sync(); draw();
+  }
+  btnReplay.addEventListener('click', () => {
+    setPaused(false); closeGlossary(false);
+    if (history.replaceState) history.replaceState(null, '', location.pathname + location.search);
+    window.scrollTo(0, 0); state.t = 0; startTime = performance.now(); sync(); draw();
+    $('#live').textContent = '已重历，回到序章';
+    window.dispatchEvent(new Event('scroll'));
+  });
+  function openGlossary() {
+    const g = $('#glossary'); g.hidden = false; state.glossaryOpen = true;
+    root.dataset.glossary = 'open'; btnGlossary.setAttribute('aria-expanded', 'true');
+    $('#btn-glossary-close').focus();
+    $('#live').textContent = '释文已打开';
+  }
+  function closeGlossary(returnFocus = true) {
+    const g = $('#glossary'); const wasOpen = !g.hidden; g.hidden = true; state.glossaryOpen = false;
+    root.dataset.glossary = 'closed'; btnGlossary.setAttribute('aria-expanded', 'false');
+    if (wasOpen && returnFocus) btnGlossary.focus();
+    if (wasOpen) $('#live').textContent = '释文已关闭';
+  }
+  function toggleGlossary(force) {
+    const want = force === undefined ? !state.glossaryOpen : !!force;
+    if (want) openGlossary(); else closeGlossary();
+  }
+  btnGlossary.addEventListener('click', () => toggleGlossary());
+  $('#btn-glossary-close').addEventListener('click', () => closeGlossary());
+  function setSound(on) {
+    if (on) {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) {
+          audioCtx = new AC(); gain = audioCtx.createGain(); gain.gain.value = 0.04;
+          const osc = audioCtx.createOscillator(); osc.type = 'sine'; osc.frequency.value = 55;
+          osc.connect(gain); gain.connect(audioCtx.destination); osc.start();
+        }
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+    } else if (audioCtx && audioCtx.state === 'running') {
+      audioCtx.suspend();
+    }
+    state.soundOn = on; root.dataset.sound = on ? 'on' : 'off';
+    btnSound.setAttribute('aria-pressed', String(on));
+    $('#live').textContent = on ? '声音已开启' : '声音已关闭';
+  }
+  btnSound.addEventListener('click', () => setSound(!state.soundOn));
+
+  window.addEventListener('scroll', () => { sync(true); draw(); }, { passive: true });
+  window.addEventListener('pointermove', (e) => {
+    state.mouseX = (e.clientX / innerWidth) * 2 - 1;
+    state.mouseY = -((e.clientY / innerHeight) * 2 - 1);
+    if (!state.paused && reduced.matches) draw();
+  }, { passive: true });
+  window.addEventListener('wheel', (e) => { if (state.paused) e.preventDefault(); }, { passive: false });
+  window.addEventListener('keydown', (e) => {
+    if (e.target && /input|textarea|select/i.test(e.target.tagName)) return;
+    const k = e.key.toLowerCase();
+    if (k === 'p') { e.preventDefault(); setPaused(!state.paused); }
+    else if (k === 'r') { e.preventDefault(); btnReplay.click(); }
+    else if (k === 'g') { e.preventDefault(); toggleGlossary(); }
+    else if (k === 'm') { e.preventDefault(); setSound(!state.soundOn); }
+    else if (e.key === 'Escape' && state.glossaryOpen) { e.preventDefault(); closeGlossary(); }
+    else if (state.paused && [' ', 'ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End'].includes(e.key)) e.preventDefault();
+  });
+  reduced.addEventListener?.('change', () => { sync(true); draw(); });
+
+  // --- debug interface (the contract QA automation expects) ----------------
+  window.__kuzhou = {
+    getState() { return { p: +state.p.toFixed(4), act: state.act, actName: acts[state.act]?.name, paused: state.paused, soundOn: state.soundOn, glossaryOpen: state.glossaryOpen, webgl: state.webgl, ready: state.ready, mouse: { x: state.mouseX, y: state.mouseY } }; },
+    setProgress, pause() { setPaused(true); }, resume() { setPaused(false); }, togglePause() { setPaused(!state.paused); },
+    replay() { btnReplay.click(); }, toggleGlossary, toggleSound(on) { setSound(on === undefined ? !state.soundOn : !!on); },
+  };
+  window.__ready = new Promise((resolve) => {
+    const done = () => { state.ready = true; root.dataset.ready = '1'; resolve(true); };
+    if (document.readyState === 'complete') setTimeout(done, 60); else window.addEventListener('load', () => setTimeout(done, 60), { once: true });
+  });
+  // deterministic ?p= support for batch screenshots
+  if (params.has('p')) {
+    const p = Number(params.get('p'));
+    const applyP = () => { setPaused(params.get('still') === '1'); setProgress(p); };
+    if (document.readyState === 'complete') setTimeout(applyP, 30); else window.addEventListener('load', () => setTimeout(applyP, 30), { once: true });
+  }
+  sync(true);
+})();
+</script>
+</body>
+</html>

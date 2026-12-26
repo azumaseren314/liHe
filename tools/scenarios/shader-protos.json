@@ -1,0 +1,31 @@
+{
+  "baseUrl": "http://127.0.0.1:4173/prototype/shader/act3.html",
+  "outDir": "qa/shots/proto/shader",
+  "prefix": "shader",
+  "viaUrl": true,
+  "params": { "still": "1", "t": "6", "ui": "0" },
+  "defaults": {
+    "viewport": "1440x900",
+    "dpr": 1,
+    "wait": 1100,
+    "eval": [
+      "window.__proto && window.__proto.getState && window.__proto.getState()",
+      "window.__error || null",
+      "document.documentElement.dataset.ready",
+      "JSON.stringify((window.__qa && window.__qa.ctx || []).filter(c => /webgl/.test(c.type)).map(c => ({ t: c.type, ok: c.ok, renderer: c.renderer ? String(c.renderer).slice(0, 90) : '' })))"
+    ]
+  },
+  "scenarios": [
+    { "name": "act3-d", "tag": "a3-d", "url": "/prototype/shader/act3.html", "progresses": [0.0625, 0.1875, 0.40625, 0.625, 0.71875, 0.78125, 0.859375, 0.9375, 0.953125] },
+    { "name": "act3-m", "tag": "a3-m", "url": "/prototype/shader/act3.html", "viewport": "390x844", "mobile": true, "progresses": [0.0625, 0.40625, 0.625, 0.71875, 0.78125, 0.953125] },
+    { "name": "act3-parL", "tag": "a3-parL", "url": "/prototype/shader/act3.html", "progress": 0.625, "params": { "mx": "-0.9", "my": "-0.6" } },
+    { "name": "act3-parR", "tag": "a3-parR", "url": "/prototype/shader/act3.html", "progress": 0.625, "params": { "mx": "0.9", "my": "0.6" } },
+    { "name": "act3-debug", "tag": "a3-debug", "url": "/prototype/shader/act3.html", "progress": 0.625, "params": { "debug": "1", "ui": "1" } },
+    { "name": "act3-q-low", "tag": "a3-qlow", "url": "/prototype/shader/act3.html", "progress": 0.71875, "params": { "q": "low" } },
+    { "name": "act3-q-high", "tag": "a3-qhigh", "url": "/prototype/shader/act3.html", "progress": 0.71875, "params": { "q": "high" } },
+    { "name": "act3-w", "tag": "a3-w", "url": "/prototype/shader/act3.html", "viewport": "1920x1080", "wait": 1300, "progress": 0.625 },
+    { "name": "act4-d", "tag": "a4-d", "url": "/prototype/shader/act4.html", "progresses": [0.0625, 0.3125, 0.4375, 0.53125, 0.6875, 0.8125, 0.84375, 0.9375, 1.0] },
+    { "name": "act4-m", "tag": "a4-m", "url": "/prototype/shader/act4.html", "viewport": "390x844", "mobile": true, "progresses": [0.0625, 0.3125, 0.53125, 0.6875, 0.84375, 0.9375] },
+    { "name": "act4-w", "tag": "a4-w", "url": "/prototype/shader/act4.html", "viewport": "1920x1080", "wait": 1300, "progress": 0.53125 }
+  ]
+}

@@ -1,0 +1,2136 @@
+{
+  "startedAt": "2026-12-26T05:42:16.267Z",
+  "tool": "prototype/audio/tools/verify.mjs",
+  "node": "v24.21.0",
+  "chrome": "Chrome/159.0.8154.113",
+  "url": "file:///D:/dhs/prototype/audio/index.html",
+  "offline": [
+    {
+      "name": "01_prologue",
+      "sr": 48000,
+      "seconds": 6,
+      "renderMs": 2744,
+      "wavBytes": 1152044,
+      "errors": [],
+      "stats": {
+        "persistent": 39,
+        "voicesCreated": 0,
+        "voicePeak": 0
+      },
+      "cal": 0.45,
+      "jsMetrics": {
+        "samples": 288000,
+        "peak": 0.11890608072280884,
+        "peakDb": -18.495918709672203,
+        "peakAtSec": 2.3685416666666668,
+        "rms": 0.024833132575875293,
+        "rmsDb": -32.099369858118926,
+        "clipped": 0,
+        "maxDelta": 0.022180741652846336,
+        "nans": 0
+      },
+      "cfg": {
+        "progress": 0.035,
+        "fadeIn": 0,
+        "seed": 101,
+        "cues": null
+      }
+    },
+    {
+      "name": "02_act1",
+      "sr": 48000,
+      "seconds": 8,
+      "renderMs": 2768,
+      "wavBytes": 1536044,
+      "errors": [],
+      "stats": {
+        "persistent": 39,
+        "voicesCreated": 12,
+        "voicePeak": 8
+      },
+      "cal": 0.45,
+      "jsMetrics": {
+        "samples": 384000,
+        "peak": 0.3323887884616852,
+        "peakDb": -9.567072669560027,
+        "peakAtSec": 5.3725,
+        "rms": 0.07045056168788609,
+        "rmsDb": -23.04231079999894,
+        "clipped": 0,
+        "maxDelta": 0.04605092480778694,
+        "nans": 0
+      },
+      "cfg": {
+        "progress": 0.16,
+        "fadeIn": 0,
+        "seed": 102,
+        "cues": null
+      }
+    },
+    {
+      "name": "03_act2",
+      "sr": 48000,
+      "seconds": 8,
+      "renderMs": 3835,
+      "wavBytes": 1536044,
+      "errors": [],
+      "stats": {
+        "persistent": 39,
+        "voicesCreated": 33,
+        "voicePeak": 13
+      },
+      "cal": 0.45,
+      "jsMetrics": {
+        "samples": 384000,
+        "peak": 0.3678765892982483,
+        "peakDb": -8.685956973036955,
+        "peakAtSec": 3.3838125,
+        "rms": 0.094760144709159,
+        "rmsDb": -20.467485694666912,
+        "clipped": 0,
+        "maxDelta": 0.03017742931842804,
+        "nans": 0
+      },
+      "cfg": {
+        "progress": 0.36,
+        "fadeIn": 0,
+        "seed": 103,
+        "cues": null
+      }
+    },
+    {
+      "name": "04_act3_early",
+      "sr": 48000,
+      "seconds": 6,
+      "renderMs": 3349,
+      "wavBytes": 1152044,
+      "errors": [],
+      "stats": {
+        "persistent": 39,
+        "voicesCreated": 31,
+        "voicePeak": 9
+      },
+      "cal": 0.45,
+      "jsMetrics": {
+        "samples": 288000,
+        "peak": 0.3861196041107178,
+        "peakDb": -8.26556295529587,
+        "peakAtSec": 0.9862916666666667,
+        "rms": 0.10012961230766143,
+        "rmsDb": -19.98874930756621,
+        "clipped": 0,
+        "maxDelta": 0.028521917760372162,
+        "nans": 0
+      },
+      "cfg": {
+        "progress": 0.56,
+        "fadeIn": 0,
+        "seed": 104,
+        "cues": null
+      }
+    },
+    {
+      "name": "05_act3_climax",
+      "sr": 48000,
+      "seconds": 10,
+      "renderMs": 3353,
+      "wavBytes": 1920044,
+      "errors": [],
+      "stats": {
+        "persistent": 39,
+        "voicesCreated": 183,
+        "voicePeak": 19
+      },
+      "cal": 0.45,
+      "jsMetrics": {
+        "samples": 480000,
+        "peak": 0.39842137694358826,
+        "peakDb": -7.993147358803299,
+        "peakAtSec": 2.5683125,
+        "rms": 0.13614752564378726,
+        "rmsDb": -17.319804943111155,
+        "clipped": 0,
+        "maxDelta": 0.05812110751867294,
+        "nans": 0
+      },
+      "cfg": {
+        "progress": 0.7,
+        "fadeIn": 0,
+        "seed": 105,
+        "cues": null
+      }
+    },
+    {
+      "name": "06_act3_to_act4",
+      "sr": 48000,
+      "seconds": 12,
+      "renderMs": 4460,
+      "wavBytes": 2304044,
+      "errors": [],
+      "stats": {
+        "persistent": 39,
+        "voicesCreated": 103,
+        "voicePeak": 18
+      },
+      "cal": 0.45,
+      "jsMetrics": {
+        "samples": 576000,
+        "peak": 0.39842137694358826,
+        "peakDb": -7.993147358803299,
+        "peakAtSec": 1.6421458333333334,
+        "rms": 0.11118129006697464,
+        "rmsDb": -19.07936582060687,
+        "clipped": 0,
+        "maxDelta": 0.05019823648035526,
+        "nans": 0
+      },
+      "cfg": {
+        "from": 0.72,
+        "to": 0.86,
+        "fadeIn": 0,
+        "seed": 106,
+        "cues": null
+      }
+    },
+    {
+      "name": "07_act4",
+      "sr": 48000,
+      "seconds": 10,
+      "renderMs": 4509,
+      "wavBytes": 1920044,
+      "errors": [],
+      "stats": {
+        "persistent": 39,
+        "voicesCreated": 20,
+        "voicePeak": 16
+      },
+      "cal": 0.45,
+      "jsMetrics": {
+        "samples": 480000,
+        "peak": 0.35133519768714905,
+        "peakDb": -9.085566785225527,
+        "peakAtSec": 2.9607083333333333,
+        "rms": 0.08282101016478526,
+        "rmsDb": -21.63718953455338,
+        "clipped": 0,
+        "maxDelta": 0.016831129789352417,
+        "nans": 0
+      },
+      "cfg": {
+        "progress": 0.86,
+        "fadeIn": 0,
+        "seed": 107,
+        "cues": null
+      }
+    },
+    {
+      "name": "08_act4_fade",
+      "sr": 48000,
+      "seconds": 10,
+      "renderMs": 2092,
+      "wavBytes": 1920044,
+      "errors": [],
+      "stats": {
+        "persistent": 39,
+        "voicesCreated": 22,
+        "voicePeak": 16
+      },
+      "cal": 0.45,
+      "jsMetrics": {
+        "samples": 480000,
+        "peak": 0.3654139041900635,
+        "peakDb": -8.744298630740548,
+        "peakAtSec": 2.2409375,
+        "rms": 0.06273335663219821,
+        "rmsDb": -24.050029486670535,
+        "clipped": 0,
+        "maxDelta": 0.014099996536970139,
+        "nans": 0
+      },
+      "cfg": {
+        "from": 0.87,
+        "to": 0.955,
+        "fadeIn": 0,
+        "seed": 108,
+        "cues": null
+      }
+    },
+    {
+      "name": "09_epilogue",
+      "sr": 48000,
+      "seconds": 8,
+      "renderMs": 3057,
+      "wavBytes": 1536044,
+      "errors": [],
+      "stats": {
+        "persistent": 39,
+        "voicesCreated": 0,
+        "voicePeak": 0
+      },
+      "cal": 0.45,
+      "jsMetrics": {
+        "samples": 384000,
+        "peak": 0.03240848705172539,
+        "peakDb": -29.786824859407606,
+        "peakAtSec": 0.7256041666666667,
+        "rms": 0.004596134225092942,
+        "rmsDb": -46.752145934026686,
+        "clipped": 0,
+        "maxDelta": 0.00271106930449605,
+        "nans": 0
+      },
+      "cfg": {
+        "from": 0.96,
+        "to": 1,
+        "fadeIn": 0,
+        "seed": 109,
+        "cues": null
+      }
+    },
+    {
+      "name": "10_scroll_sweep",
+      "sr": 44100,
+      "seconds": 20,
+      "renderMs": 7988,
+      "wavBytes": 3528044,
+      "errors": [],
+      "stats": {
+        "persistent": 39,
+        "voicesCreated": 93,
+        "voicePeak": 24
+      },
+      "cal": 0.45,
+      "jsMetrics": {
+        "samples": 882000,
+        "peak": 0.39842137694358826,
+        "peakDb": -7.993147358803299,
+        "peakAtSec": 15.763197278911564,
+        "rms": 0.09028193009737724,
+        "rmsDb": -20.887983298114946,
+        "clipped": 0,
+        "maxDelta": 0.04896348714828491,
+        "nans": 0
+      },
+      "cfg": {
+        "from": 0,
+        "to": 1,
+        "fadeIn": 0,
+        "seed": 110,
+        "cues": null
+      }
+    },
+    {
+      "name": "11_fadein",
+      "sr": 48000,
+      "seconds": 6,
+      "renderMs": 3591,
+      "wavBytes": 1152044,
+      "errors": [],
+      "stats": {
+        "persistent": 39,
+        "voicesCreated": 18,
+        "voicePeak": 12
+      },
+      "cal": 0.45,
+      "jsMetrics": {
+        "samples": 288000,
+        "peak": 0.3748643398284912,
+        "peakDb": -8.52251742535467,
+        "peakAtSec": 3.140083333333333,
+        "rms": 0.066646931976639,
+        "rmsDb": -23.524396761846845,
+        "clipped": 0,
+        "maxDelta": 0.05019008368253708,
+        "nans": 0
+      },
+      "cfg": {
+        "progress": 0.16,
+        "fadeIn": 2,
+        "seed": 111,
+        "cues": null
+      }
+    },
+    {
+      "name": "12_act2_44k_check",
+      "sr": 44100,
+      "seconds": 5,
+      "renderMs": 1684,
+      "wavBytes": 0,
+      "errors": [],
+      "stats": {
+        "persistent": 39,
+        "voicesCreated": 36,
+        "voicePeak": 14
+      },
+      "cal": 0.45,
+      "jsMetrics": {
+        "samples": 220500,
+        "peak": 0.37569329142570496,
+        "peakDb": -8.50333119709856,
+        "peakAtSec": 3.764761904761905,
+        "rms": 0.09106084235662185,
+        "rmsDb": -20.813366731525036,
+        "clipped": 0,
+        "maxDelta": 0.042247623205184937,
+        "nans": 0
+      },
+      "cfg": {
+        "progress": 0.36,
+        "fadeIn": 0,
+        "seed": 112,
+        "cues": null
+      }
+    },
+    {
+      "name": "13_progress_jump",
+      "sr": 48000,
+      "seconds": 8,
+      "renderMs": 9254,
+      "wavBytes": 1536044,
+      "errors": [],
+      "stats": {
+        "persistent": 39,
+        "voicesCreated": 87,
+        "voicePeak": 24
+      },
+      "cal": 0.45,
+      "jsMetrics": {
+        "samples": 384000,
+        "peak": 0.39842137694358826,
+        "peakDb": -7.993147358803299,
+        "peakAtSec": 5.8090625,
+        "rms": 0.10047682559093135,
+        "rmsDb": -19.958681884979818,
+        "clipped": 0,
+        "maxDelta": 0.05859049782156944,
+        "nans": 0
+      },
+      "cfg": {
+        "fadeIn": 0,
+        "stepAt": 4,
+        "before": 0.1,
+        "after": 0.75,
+        "seed": 113,
+        "cues": null
+      }
+    },
+    {
+      "name": "14_replay_jump",
+      "sr": 48000,
+      "seconds": 8,
+      "renderMs": 2940,
+      "wavBytes": 1536044,
+      "errors": [],
+      "stats": {
+        "persistent": 39,
+        "voicesCreated": 31,
+        "voicePeak": 21
+      },
+      "cal": 0.45,
+      "jsMetrics": {
+        "samples": 384000,
+        "peak": 0.33273711800575256,
+        "peakDb": -9.557974986776571,
+        "peakAtSec": 4.7316666666666665,
+        "rms": 0.058791112392554676,
+        "rmsDb": -24.613766448071495,
+        "clipped": 0,
+        "maxDelta": 0.029730193316936493,
+        "nans": 0
+      },
+      "cfg": {
+        "fadeIn": 0,
+        "stepAt": 4,
+        "before": 0.92,
+        "after": 0,
+        "seed": 114,
+        "cues": null
+      }
+    },
+    {
+      "name": "15_cues",
+      "sr": 48000,
+      "seconds": 9,
+      "renderMs": 3095,
+      "wavBytes": 1728044,
+      "errors": [],
+      "stats": {
+        "persistent": 39,
+        "voicesCreated": 56,
+        "voicePeak": 56
+      },
+      "cal": 0.45,
+      "jsMetrics": {
+        "samples": 432000,
+        "peak": 0.1850312203168869,
+        "peakDb": -14.655099738167419,
+        "peakAtSec": 1.0446458333333333,
+        "rms": 0.02974832761601674,
+        "rmsDb": -30.530748886137772,
+        "clipped": 0,
+        "maxDelta": 0.045813363045454025,
+        "nans": 0
+      },
+      "cfg": {
+        "progress": 0.035,
+        "fadeIn": 0,
+        "seed": 115,
+        "cues": [
+          {
+            "t": 1,
+            "name": "sear"
+          },
+          {
+            "t": 2,
+            "name": "ash"
+          },
+          {
+            "t": 3,
+            "name": "ember"
+          },
+          {
+            "t": 4,
+            "name": "sear"
+          },
+          {
+            "t": 4.03,
+            "name": "sear"
+          },
+          {
+            "t": 5,
+            "name": "ash"
+          },
+          {
+            "t": 6,
+            "name": "ember"
+          },
+          {
+            "t": 7,
+            "name": "bogus"
+          }
+        ]
+      }
+    }
+  ],
+  "lifecycle": [
+    {
+      "label": "initial",
+      "atMs": 73526,
+      "state": {
+        "version": "1.0.0",
+        "supported": true,
+        "initialized": true,
+        "enabled": false,
+        "paused": false,
+        "audible": false,
+        "hidden": false,
+        "contextState": "none",
+        "scene": "prologue",
+        "sceneIndex": 0,
+        "sceneLabel": "序 · 深空",
+        "sceneOverride": null,
+        "progress": 0,
+        "effectiveProgress": 0,
+        "volume": 1
+      },
+      "rt": {
+        "contextState": "none",
+        "currentTime": 0,
+        "masterGain": null,
+        "targetGain": 0.45,
+        "audible": false,
+        "hidden": false,
+        "pageHidden": false,
+        "visibility": "visible",
+        "contextsCreated": 0,
+        "contextsClosed": 0,
+        "stats": null
+      },
+      "ui": {
+        "soundLabel": "开启声景",
+        "soundPressed": "false",
+        "pauseLabel": "暂停",
+        "pausePressed": "false",
+        "status": "声景 静默 · AudioContext 未创建 · 当前幕 序（自动） · p 0.000 · 有效形状进度 0.000 · 音量 100%",
+        "progress": "0",
+        "progressReadout": "0.000",
+        "volume": "100",
+        "sceneSelect": "auto",
+        "currentCell": "0序",
+        "pulseClass": "pulse",
+        "docHidden": false,
+        "vis": "visible"
+      }
+    },
+    {
+      "label": "off @ p=0.70",
+      "atMs": 73976,
+      "state": {
+        "version": "1.0.0",
+        "supported": true,
+        "initialized": true,
+        "enabled": false,
+        "paused": false,
+        "audible": false,
+        "hidden": false,
+        "contextState": "none",
+        "scene": "act3",
+        "sceneIndex": 3,
+        "sceneLabel": "第三幕 · 煎人寿",
+        "sceneOverride": null,
+        "progress": 0.7,
+        "effectiveProgress": 0.7,
+        "volume": 1
+      },
+      "rt": {
+        "contextState": "none",
+        "currentTime": 0,
+        "masterGain": null,
+        "targetGain": 0.45,
+        "audible": false,
+        "hidden": false,
+        "pageHidden": false,
+        "visibility": "visible",
+        "contextsCreated": 0,
+        "contextsClosed": 0,
+        "stats": null
+      },
+      "ui": {
+        "soundLabel": "开启声景",
+        "soundPressed": "false",
+        "pauseLabel": "暂停",
+        "pausePressed": "false",
+        "status": "声景 静默 · AudioContext 未创建 · 当前幕 煎人寿（自动） · p 0.700 · 有效形状进度 0.700 · 音量 100%",
+        "progress": "0.7",
+        "progressReadout": "0.700",
+        "volume": "100",
+        "sceneSelect": "auto",
+        "currentCell": "III煎人寿",
+        "pulseClass": "pulse",
+        "docHidden": false,
+        "vis": "visible"
+      }
+    },
+    {
+      "label": "enable +0.13s + eval",
+      "atMs": 77287,
+      "state": {
+        "version": "1.0.0",
+        "supported": true,
+        "initialized": true,
+        "enabled": true,
+        "paused": false,
+        "audible": true,
+        "hidden": false,
+        "contextState": "running",
+        "scene": "act3",
+        "sceneIndex": 3,
+        "sceneLabel": "第三幕 · 煎人寿",
+        "sceneOverride": null,
+        "progress": 0.7,
+        "effectiveProgress": 0.7,
+        "volume": 1
+      },
+      "rt": {
+        "contextState": "running",
+        "currentTime": 0.24,
+        "masterGain": 0.031195294111967087,
+        "targetGain": 0.45,
+        "audible": true,
+        "hidden": false,
+        "pageHidden": false,
+        "visibility": "visible",
+        "contextsCreated": 1,
+        "contextsClosed": 0,
+        "stats": {
+          "persistent": 39,
+          "voicesCreated": 0,
+          "voiceActive": 0,
+          "voicePeak": 0
+        }
+      },
+      "ui": {
+        "soundLabel": "静音",
+        "soundPressed": "true",
+        "pauseLabel": "暂停",
+        "pausePressed": "false",
+        "status": "声景 鸣响中 · AudioContext running · 当前幕 煎人寿（自动） · p 0.700 · 有效形状进度 0.700 · 音量 100%",
+        "progress": "0.7",
+        "progressReadout": "0.700",
+        "volume": "100",
+        "sceneSelect": "auto",
+        "currentCell": "III煎人寿",
+        "pulseClass": "pulse is-live",
+        "docHidden": false,
+        "vis": "visible"
+      }
+    },
+    {
+      "label": "enable +0.88s + eval",
+      "atMs": 78039,
+      "state": {
+        "version": "1.0.0",
+        "supported": true,
+        "initialized": true,
+        "enabled": true,
+        "paused": false,
+        "audible": true,
+        "hidden": false,
+        "contextState": "running",
+        "scene": "act3",
+        "sceneIndex": 3,
+        "sceneLabel": "第三幕 · 煎人寿",
+        "sceneOverride": null,
+        "progress": 0.7,
+        "effectiveProgress": 0.7,
+        "volume": 1
+      },
+      "rt": {
+        "contextState": "running",
+        "currentTime": 1,
+        "masterGain": 0.2021951824426651,
+        "targetGain": 0.45,
+        "audible": true,
+        "hidden": false,
+        "pageHidden": false,
+        "visibility": "visible",
+        "contextsCreated": 1,
+        "contextsClosed": 0,
+        "stats": {
+          "persistent": 39,
+          "voicesCreated": 21,
+          "voiceActive": 15,
+          "voicePeak": 15
+        }
+      },
+      "ui": {
+        "soundLabel": "静音",
+        "soundPressed": "true",
+        "pauseLabel": "暂停",
+        "pausePressed": "false",
+        "status": "声景 鸣响中 · AudioContext running · 当前幕 煎人寿（自动） · p 0.700 · 有效形状进度 0.700 · 音量 100%",
+        "progress": "0.7",
+        "progressReadout": "0.700",
+        "volume": "100",
+        "sceneSelect": "auto",
+        "currentCell": "III煎人寿",
+        "pulseClass": "pulse is-live",
+        "docHidden": false,
+        "vis": "visible"
+      }
+    },
+    {
+      "label": "enable settled",
+      "atMs": 80236,
+      "state": {
+        "version": "1.0.0",
+        "supported": true,
+        "initialized": true,
+        "enabled": true,
+        "paused": false,
+        "audible": true,
+        "hidden": false,
+        "contextState": "running",
+        "scene": "act3",
+        "sceneIndex": 3,
+        "sceneLabel": "第三幕 · 煎人寿",
+        "sceneOverride": null,
+        "progress": 0.7,
+        "effectiveProgress": 0.7,
+        "volume": 1
+      },
+      "rt": {
+        "contextState": "running",
+        "currentTime": 3.192,
+        "masterGain": 0.44999998807907104,
+        "targetGain": 0.45,
+        "audible": true,
+        "hidden": false,
+        "pageHidden": false,
+        "visibility": "visible",
+        "contextsCreated": 1,
+        "contextsClosed": 0,
+        "stats": {
+          "persistent": 39,
+          "voicesCreated": 65,
+          "voiceActive": 9,
+          "voicePeak": 15
+        }
+      },
+      "ui": {
+        "soundLabel": "静音",
+        "soundPressed": "true",
+        "pauseLabel": "暂停",
+        "pausePressed": "false",
+        "status": "声景 鸣响中 · AudioContext running · 当前幕 煎人寿（自动） · p 0.700 · 有效形状进度 0.700 · 音量 100%",
+        "progress": "0.7",
+        "progressReadout": "0.700",
+        "volume": "100",
+        "sceneSelect": "auto",
+        "currentCell": "III煎人寿",
+        "pulseClass": "pulse is-live",
+        "docHidden": false,
+        "vis": "visible"
+      }
+    },
+    {
+      "label": "screenshot-on",
+      "atMs": 85406,
+      "state": {
+        "version": "1.0.0",
+        "supported": true,
+        "initialized": true,
+        "enabled": true,
+        "paused": false,
+        "audible": true,
+        "hidden": false,
+        "contextState": "running",
+        "scene": "act3",
+        "sceneIndex": 3,
+        "sceneLabel": "第三幕 · 煎人寿",
+        "sceneOverride": null,
+        "progress": 0.7,
+        "effectiveProgress": 0.7,
+        "volume": 1
+      },
+      "rt": {
+        "contextState": "running",
+        "currentTime": 8.36,
+        "masterGain": 0.44999998807907104,
+        "targetGain": 0.45,
+        "audible": true,
+        "hidden": false,
+        "pageHidden": false,
+        "visibility": "visible",
+        "contextsCreated": 1,
+        "contextsClosed": 0,
+        "stats": {
+          "persistent": 39,
+          "voicesCreated": 152,
+          "voiceActive": 10,
+          "voicePeak": 15
+        }
+      },
+      "ui": {
+        "soundLabel": "静音",
+        "soundPressed": "true",
+        "pauseLabel": "暂停",
+        "pausePressed": "false",
+        "status": "声景 鸣响中 · AudioContext running · 当前幕 煎人寿（自动） · p 0.700 · 有效形状进度 0.700 · 音量 100%",
+        "progress": "0.7",
+        "progressReadout": "0.700",
+        "volume": "100",
+        "sceneSelect": "auto",
+        "currentCell": "III煎人寿",
+        "pulseClass": "pulse is-live",
+        "docHidden": false,
+        "vis": "visible"
+      }
+    },
+    {
+      "label": "on @ p=0.36",
+      "atMs": 86113,
+      "state": {
+        "version": "1.0.0",
+        "supported": true,
+        "initialized": true,
+        "enabled": true,
+        "paused": false,
+        "audible": true,
+        "hidden": false,
+        "contextState": "running",
+        "scene": "act2",
+        "sceneIndex": 2,
+        "sceneLabel": "第二幕 · 天地",
+        "sceneOverride": null,
+        "progress": 0.36,
+        "effectiveProgress": 0.36,
+        "volume": 1
+      },
+      "rt": {
+        "contextState": "running",
+        "currentTime": 9.061333333333334,
+        "masterGain": 0.44999998807907104,
+        "targetGain": 0.45,
+        "audible": true,
+        "hidden": false,
+        "pageHidden": false,
+        "visibility": "visible",
+        "contextsCreated": 1,
+        "contextsClosed": 0,
+        "stats": {
+          "persistent": 39,
+          "voicesCreated": 167,
+          "voiceActive": 12,
+          "voicePeak": 15
+        }
+      },
+      "ui": {
+        "soundLabel": "静音",
+        "soundPressed": "true",
+        "pauseLabel": "暂停",
+        "pausePressed": "false",
+        "status": "声景 鸣响中 · AudioContext running · 当前幕 天地（自动） · p 0.360 · 有效形状进度 0.360 · 音量 100%",
+        "progress": "0.36",
+        "progressReadout": "0.360",
+        "volume": "100",
+        "sceneSelect": "auto",
+        "currentCell": "II天地",
+        "pulseClass": "pulse is-live",
+        "docHidden": false,
+        "vis": "visible"
+      }
+    },
+    {
+      "label": "on @ p=0.70 (+1.4s)",
+      "atMs": 87519,
+      "state": {
+        "version": "1.0.0",
+        "supported": true,
+        "initialized": true,
+        "enabled": true,
+        "paused": false,
+        "audible": true,
+        "hidden": false,
+        "contextState": "running",
+        "scene": "act3",
+        "sceneIndex": 3,
+        "sceneLabel": "第三幕 · 煎人寿",
+        "sceneOverride": null,
+        "progress": 0.7,
+        "effectiveProgress": 0.7,
+        "volume": 1
+      },
+      "rt": {
+        "contextState": "running",
+        "currentTime": 10.48,
+        "masterGain": 0.44999998807907104,
+        "targetGain": 0.45,
+        "audible": true,
+        "hidden": false,
+        "pageHidden": false,
+        "visibility": "visible",
+        "contextsCreated": 1,
+        "contextsClosed": 0,
+        "stats": {
+          "persistent": 39,
+          "voicesCreated": 197,
+          "voiceActive": 17,
+          "voicePeak": 20
+        }
+      },
+      "ui": {
+        "soundLabel": "静音",
+        "soundPressed": "true",
+        "pauseLabel": "暂停",
+        "pausePressed": "false",
+        "status": "声景 鸣响中 · AudioContext running · 当前幕 煎人寿（自动） · p 0.700 · 有效形状进度 0.700 · 音量 100%",
+        "progress": "0.7",
+        "progressReadout": "0.700",
+        "volume": "100",
+        "sceneSelect": "auto",
+        "currentCell": "III煎人寿",
+        "pulseClass": "pulse is-live",
+        "docHidden": false,
+        "vis": "visible"
+      }
+    },
+    {
+      "label": "pause +0.14s",
+      "atMs": 95051,
+      "state": {
+        "version": "1.0.0",
+        "supported": true,
+        "initialized": true,
+        "enabled": true,
+        "paused": true,
+        "audible": false,
+        "hidden": false,
+        "contextState": "running",
+        "scene": "act3",
+        "sceneIndex": 3,
+        "sceneLabel": "第三幕 · 煎人寿",
+        "sceneOverride": null,
+        "progress": 0.5,
+        "effectiveProgress": 0.5,
+        "volume": 1
+      },
+      "rt": {
+        "contextState": "running",
+        "currentTime": 18,
+        "masterGain": 0.32565322518348694,
+        "targetGain": 0.45,
+        "audible": false,
+        "hidden": false,
+        "pageHidden": false,
+        "visibility": "visible",
+        "contextsCreated": 1,
+        "contextsClosed": 0,
+        "stats": {
+          "persistent": 39,
+          "voicesCreated": 308,
+          "voiceActive": 0,
+          "voicePeak": 36
+        }
+      },
+      "ui": {
+        "soundLabel": "静音",
+        "soundPressed": "true",
+        "pauseLabel": "继续",
+        "pausePressed": "true",
+        "status": "声景 已暂停 · AudioContext running · 当前幕 煎人寿（自动） · p 0.500 · 有效形状进度 0.500 · 音量 100%",
+        "progress": "0.66",
+        "progressReadout": "0.660",
+        "volume": "100",
+        "sceneSelect": "auto",
+        "currentCell": "III煎人寿",
+        "pulseClass": "pulse is-paused",
+        "docHidden": false,
+        "vis": "visible"
+      }
+    },
+    {
+      "label": "pause settled",
+      "atMs": 95893,
+      "state": {
+        "version": "1.0.0",
+        "supported": true,
+        "initialized": true,
+        "enabled": true,
+        "paused": true,
+        "audible": false,
+        "hidden": false,
+        "contextState": "suspended",
+        "scene": "act3",
+        "sceneIndex": 3,
+        "sceneLabel": "第三幕 · 煎人寿",
+        "sceneOverride": null,
+        "progress": 0.5,
+        "effectiveProgress": 0.5,
+        "volume": 1
+      },
+      "rt": {
+        "contextState": "suspended",
+        "currentTime": 18.741333333333333,
+        "masterGain": 0,
+        "targetGain": 0.45,
+        "audible": false,
+        "hidden": false,
+        "pageHidden": false,
+        "visibility": "visible",
+        "contextsCreated": 1,
+        "contextsClosed": 0,
+        "stats": {
+          "persistent": 39,
+          "voicesCreated": 308,
+          "voiceActive": 0,
+          "voicePeak": 36
+        }
+      },
+      "ui": {
+        "soundLabel": "静音",
+        "soundPressed": "true",
+        "pauseLabel": "继续",
+        "pausePressed": "true",
+        "status": "声景 已暂停 · AudioContext suspended · 当前幕 煎人寿（自动） · p 0.500 · 有效形状进度 0.500 · 音量 100%",
+        "progress": "0.66",
+        "progressReadout": "0.660",
+        "volume": "100",
+        "sceneSelect": "auto",
+        "currentCell": "III煎人寿",
+        "pulseClass": "pulse is-paused",
+        "docHidden": false,
+        "vis": "visible"
+      }
+    },
+    {
+      "label": "resume +0.15s",
+      "atMs": 96125,
+      "state": {
+        "version": "1.0.0",
+        "supported": true,
+        "initialized": true,
+        "enabled": true,
+        "paused": false,
+        "audible": true,
+        "hidden": false,
+        "contextState": "running",
+        "scene": "act3",
+        "sceneIndex": 3,
+        "sceneLabel": "第三幕 · 煎人寿",
+        "sceneOverride": null,
+        "progress": 0.5,
+        "effectiveProgress": 0.5,
+        "volume": 1
+      },
+      "rt": {
+        "contextState": "running",
+        "currentTime": 18.866666666666667,
+        "masterGain": 0.06265626102685928,
+        "targetGain": 0.45,
+        "audible": true,
+        "hidden": false,
+        "pageHidden": false,
+        "visibility": "visible",
+        "contextsCreated": 1,
+        "contextsClosed": 0,
+        "stats": {
+          "persistent": 39,
+          "voicesCreated": 308,
+          "voiceActive": 0,
+          "voicePeak": 36
+        }
+      },
+      "ui": {
+        "soundLabel": "静音",
+        "soundPressed": "true",
+        "pauseLabel": "暂停",
+        "pausePressed": "false",
+        "status": "声景 鸣响中 · AudioContext running · 当前幕 煎人寿（自动） · p 0.500 · 有效形状进度 0.500 · 音量 100%",
+        "progress": "0.66",
+        "progressReadout": "0.660",
+        "volume": "100",
+        "sceneSelect": "auto",
+        "currentCell": "III煎人寿",
+        "pulseClass": "pulse is-live",
+        "docHidden": false,
+        "vis": "visible"
+      }
+    },
+    {
+      "label": "resume settled",
+      "atMs": 97026,
+      "state": {
+        "version": "1.0.0",
+        "supported": true,
+        "initialized": true,
+        "enabled": true,
+        "paused": false,
+        "audible": true,
+        "hidden": false,
+        "contextState": "running",
+        "scene": "act3",
+        "sceneIndex": 3,
+        "sceneLabel": "第三幕 · 煎人寿",
+        "sceneOverride": null,
+        "progress": 0.5,
+        "effectiveProgress": 0.5,
+        "volume": 1
+      },
+      "rt": {
+        "contextState": "running",
+        "currentTime": 19.768,
+        "masterGain": 0.44999998807907104,
+        "targetGain": 0.45,
+        "audible": true,
+        "hidden": false,
+        "pageHidden": false,
+        "visibility": "visible",
+        "contextsCreated": 1,
+        "contextsClosed": 0,
+        "stats": {
+          "persistent": 39,
+          "voicesCreated": 313,
+          "voiceActive": 0,
+          "voicePeak": 36
+        }
+      },
+      "ui": {
+        "soundLabel": "静音",
+        "soundPressed": "true",
+        "pauseLabel": "暂停",
+        "pausePressed": "false",
+        "status": "声景 鸣响中 · AudioContext running · 当前幕 煎人寿（自动） · p 0.500 · 有效形状进度 0.500 · 音量 100%",
+        "progress": "0.66",
+        "progressReadout": "0.660",
+        "volume": "100",
+        "sceneSelect": "auto",
+        "currentCell": "III煎人寿",
+        "pulseClass": "pulse is-live",
+        "docHidden": false,
+        "vis": "visible"
+      }
+    },
+    {
+      "label": "hidden +0.16s",
+      "atMs": 97193,
+      "state": {
+        "version": "1.0.0",
+        "supported": true,
+        "initialized": true,
+        "enabled": true,
+        "paused": false,
+        "audible": false,
+        "hidden": true,
+        "contextState": "running",
+        "scene": "act3",
+        "sceneIndex": 3,
+        "sceneLabel": "第三幕 · 煎人寿",
+        "sceneOverride": null,
+        "progress": 0.5,
+        "effectiveProgress": 0.5,
+        "volume": 1
+      },
+      "rt": {
+        "contextState": "running",
+        "currentTime": 19.941333333333333,
+        "masterGain": 0.3191077709197998,
+        "targetGain": 0.45,
+        "audible": false,
+        "hidden": true,
+        "pageHidden": true,
+        "visibility": "hidden",
+        "contextsCreated": 1,
+        "contextsClosed": 0,
+        "stats": {
+          "persistent": 39,
+          "voicesCreated": 313,
+          "voiceActive": 0,
+          "voicePeak": 36
+        }
+      },
+      "ui": {
+        "soundLabel": "静音",
+        "soundPressed": "true",
+        "pauseLabel": "暂停",
+        "pausePressed": "false",
+        "status": "声景 待唤醒 · AudioContext running · 当前幕 煎人寿（自动） · p 0.500 · 有效形状进度 0.500 · 音量 100%",
+        "progress": "0.66",
+        "progressReadout": "0.660",
+        "volume": "100",
+        "sceneSelect": "auto",
+        "currentCell": "III煎人寿",
+        "pulseClass": "pulse",
+        "docHidden": true,
+        "vis": "hidden"
+      }
+    },
+    {
+      "label": "hidden settled",
+      "atMs": 97822,
+      "state": {
+        "version": "1.0.0",
+        "supported": true,
+        "initialized": true,
+        "enabled": true,
+        "paused": false,
+        "audible": false,
+        "hidden": true,
+        "contextState": "suspended",
+        "scene": "act3",
+        "sceneIndex": 3,
+        "sceneLabel": "第三幕 · 煎人寿",
+        "sceneOverride": null,
+        "progress": 0.5,
+        "effectiveProgress": 0.5,
+        "volume": 1
+      },
+      "rt": {
+        "contextState": "suspended",
+        "currentTime": 20.4,
+        "masterGain": 0,
+        "targetGain": 0.45,
+        "audible": false,
+        "hidden": true,
+        "pageHidden": true,
+        "visibility": "hidden",
+        "contextsCreated": 1,
+        "contextsClosed": 0,
+        "stats": {
+          "persistent": 39,
+          "voicesCreated": 313,
+          "voiceActive": 0,
+          "voicePeak": 36
+        }
+      },
+      "ui": {
+        "soundLabel": "静音",
+        "soundPressed": "true",
+        "pauseLabel": "暂停",
+        "pausePressed": "false",
+        "status": "声景 待唤醒 · AudioContext suspended · 当前幕 煎人寿（自动） · p 0.500 · 有效形状进度 0.500 · 音量 100%",
+        "progress": "0.66",
+        "progressReadout": "0.660",
+        "volume": "100",
+        "sceneSelect": "auto",
+        "currentCell": "III煎人寿",
+        "pulseClass": "pulse",
+        "docHidden": true,
+        "vis": "hidden"
+      }
+    },
+    {
+      "label": "visible settled",
+      "atMs": 98923,
+      "state": {
+        "version": "1.0.0",
+        "supported": true,
+        "initialized": true,
+        "enabled": true,
+        "paused": false,
+        "audible": true,
+        "hidden": false,
+        "contextState": "running",
+        "scene": "act3",
+        "sceneIndex": 3,
+        "sceneLabel": "第三幕 · 煎人寿",
+        "sceneOverride": null,
+        "progress": 0.5,
+        "effectiveProgress": 0.5,
+        "volume": 1
+      },
+      "rt": {
+        "contextState": "running",
+        "currentTime": 21.4,
+        "masterGain": 0.44999998807907104,
+        "targetGain": 0.45,
+        "audible": true,
+        "hidden": false,
+        "pageHidden": false,
+        "visibility": "visible",
+        "contextsCreated": 1,
+        "contextsClosed": 0,
+        "stats": {
+          "persistent": 39,
+          "voicesCreated": 313,
+          "voiceActive": 0,
+          "voicePeak": 36
+        }
+      },
+      "ui": {
+        "soundLabel": "静音",
+        "soundPressed": "true",
+        "pauseLabel": "暂停",
+        "pausePressed": "false",
+        "status": "声景 鸣响中 · AudioContext running · 当前幕 煎人寿（自动） · p 0.500 · 有效形状进度 0.500 · 音量 100%",
+        "progress": "0.66",
+        "progressReadout": "0.660",
+        "volume": "100",
+        "sceneSelect": "auto",
+        "currentCell": "III煎人寿",
+        "pulseClass": "pulse is-live",
+        "docHidden": false,
+        "vis": "visible"
+      }
+    },
+    {
+      "label": "reset from p=0.90 (+1.4s)",
+      "atMs": 103140,
+      "state": {
+        "version": "1.0.0",
+        "supported": true,
+        "initialized": true,
+        "enabled": true,
+        "paused": false,
+        "audible": true,
+        "hidden": false,
+        "contextState": "running",
+        "scene": "prologue",
+        "sceneIndex": 0,
+        "sceneLabel": "序 · 深空",
+        "sceneOverride": null,
+        "progress": 0,
+        "effectiveProgress": 0,
+        "volume": 1
+      },
+      "rt": {
+        "contextState": "running",
+        "currentTime": 24.981333333333332,
+        "masterGain": 0.44999998807907104,
+        "targetGain": 0.45,
+        "audible": true,
+        "hidden": false,
+        "pageHidden": false,
+        "visibility": "visible",
+        "contextsCreated": 1,
+        "contextsClosed": 0,
+        "stats": {
+          "persistent": 39,
+          "voicesCreated": 319,
+          "voiceActive": 0,
+          "voicePeak": 36
+        }
+      },
+      "ui": {
+        "soundLabel": "静音",
+        "soundPressed": "true",
+        "pauseLabel": "暂停",
+        "pausePressed": "false",
+        "status": "声景 鸣响中 · AudioContext running · 当前幕 序（自动） · p 0.000 · 有效形状进度 0.000 · 音量 100%",
+        "progress": "0.9",
+        "progressReadout": "0.900",
+        "volume": "100",
+        "sceneSelect": "auto",
+        "currentCell": "0序",
+        "pulseClass": "pulse is-live",
+        "docHidden": false,
+        "vis": "visible"
+      }
+    },
+    {
+      "label": "final",
+      "atMs": 122082,
+      "state": {
+        "version": "1.0.0",
+        "supported": true,
+        "initialized": true,
+        "enabled": false,
+        "paused": false,
+        "audible": false,
+        "hidden": false,
+        "contextState": "suspended",
+        "scene": "prologue",
+        "sceneIndex": 0,
+        "sceneLabel": "序 · 深空",
+        "sceneOverride": null,
+        "progress": 0,
+        "effectiveProgress": 0,
+        "volume": 1
+      },
+      "rt": {
+        "contextState": "suspended",
+        "currentTime": 2.501333333333333,
+        "masterGain": 0,
+        "targetGain": 0.45,
+        "audible": false,
+        "hidden": false,
+        "pageHidden": false,
+        "visibility": "visible",
+        "contextsCreated": 2,
+        "contextsClosed": 1,
+        "stats": {
+          "persistent": 39,
+          "voicesCreated": 0,
+          "voiceActive": 0,
+          "voicePeak": 0
+        }
+      },
+      "ui": {
+        "soundLabel": "开启声景",
+        "soundPressed": "false",
+        "pauseLabel": "暂停",
+        "pausePressed": "false",
+        "status": "声景 静默 · AudioContext suspended · 当前幕 序（自动） · p 0.000 · 有效形状进度 0.000 · 音量 100%",
+        "progress": "0.85",
+        "progressReadout": "0.850",
+        "volume": "100",
+        "sceneSelect": "auto",
+        "currentCell": "0序",
+        "pulseClass": "pulse",
+        "docHidden": false,
+        "vis": "visible"
+      }
+    }
+  ],
+  "unsupported": {
+    "initRes": false,
+    "toggleRes": false,
+    "setRes": false,
+    "state": {
+      "version": "1.0.0",
+      "supported": false,
+      "initialized": true,
+      "enabled": false,
+      "paused": false,
+      "audible": false,
+      "hidden": false,
+      "contextState": "none",
+      "scene": "act3",
+      "sceneIndex": 3,
+      "sceneLabel": "第三幕 · 煎人寿",
+      "sceneOverride": null,
+      "progress": 0.6,
+      "effectiveProgress": 0.6,
+      "volume": 1
+    },
+    "soundDisabled": true,
+    "soundLabel": "开启声景",
+    "status": "此浏览器不支持 Web Audio —— 声景将保持静默。",
+    "bodyClass": "unsupported",
+    "ctx": "none"
+  },
+  "screenshots": [
+    {
+      "name": "desktop_off_p070.png",
+      "bytes": 454336
+    },
+    {
+      "name": "desktop_on_p070.png",
+      "bytes": 458512
+    },
+    {
+      "name": "mobile_on_p085.png",
+      "bytes": 609676
+    }
+  ],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "issues": [],
+  "cueWhileSilent": false,
+  "liveStats": {
+    "before": {
+      "persistent": 39,
+      "voicesCreated": 197,
+      "voiceActive": 17,
+      "voicePeak": 20
+    },
+    "after": {
+      "persistent": 39,
+      "voicesCreated": 256,
+      "voiceActive": 5,
+      "voicePeak": 24
+    }
+  },
+  "cueChecks": {
+    "returns": {
+      "sear": true,
+      "ash": true,
+      "ember": true,
+      "searTooSoon": false,
+      "unknown": false
+    },
+    "before": {
+      "persistent": 39,
+      "voicesCreated": 259,
+      "voiceActive": 5,
+      "voicePeak": 24
+    },
+    "after": {
+      "persistent": 39,
+      "voicesCreated": 299,
+      "voiceActive": 3,
+      "voicePeak": 36
+    },
+    "newVoices": 40,
+    "state": {
+      "version": "1.0.0",
+      "supported": true,
+      "initialized": true,
+      "enabled": true,
+      "paused": false,
+      "audible": true,
+      "hidden": false,
+      "contextState": "running",
+      "scene": "act3",
+      "sceneIndex": 3,
+      "sceneLabel": "第三幕 · 煎人寿",
+      "sceneOverride": null,
+      "progress": 0.66,
+      "effectiveProgress": 0.66,
+      "volume": 1
+    }
+  },
+  "sceneChecks": {
+    "setAct4": {
+      "version": "1.0.0",
+      "supported": true,
+      "initialized": true,
+      "enabled": true,
+      "paused": false,
+      "audible": true,
+      "hidden": false,
+      "contextState": "running",
+      "scene": "act4",
+      "sceneIndex": 4,
+      "sceneLabel": "第四幕 · 命运",
+      "sceneOverride": "act4",
+      "progress": 0.66,
+      "effectiveProgress": 0.7900010000000001,
+      "volume": 1
+    },
+    "setAct33": {
+      "version": "1.0.0",
+      "supported": true,
+      "initialized": true,
+      "enabled": true,
+      "paused": false,
+      "audible": true,
+      "hidden": false,
+      "contextState": "running",
+      "scene": "act3",
+      "sceneIndex": 3,
+      "sceneLabel": "第三幕 · 煎人寿",
+      "sceneOverride": "act3",
+      "progress": 0.66,
+      "effectiveProgress": 0.66,
+      "volume": 1
+    },
+    "auto": {
+      "version": "1.0.0",
+      "supported": true,
+      "initialized": true,
+      "enabled": true,
+      "paused": false,
+      "audible": true,
+      "hidden": false,
+      "contextState": "running",
+      "scene": "act3",
+      "sceneIndex": 3,
+      "sceneLabel": "第三幕 · 煎人寿",
+      "sceneOverride": null,
+      "progress": 0.66,
+      "effectiveProgress": 0.66,
+      "volume": 1
+    },
+    "numeric": {
+      "version": "1.0.0",
+      "supported": true,
+      "initialized": true,
+      "enabled": true,
+      "paused": false,
+      "audible": true,
+      "hidden": false,
+      "contextState": "running",
+      "scene": "act2",
+      "sceneIndex": 2,
+      "sceneLabel": "第二幕 · 天地",
+      "sceneOverride": "act2",
+      "progress": 0.66,
+      "effectiveProgress": 0.469999,
+      "volume": 1
+    },
+    "optsScene": {
+      "version": "1.0.0",
+      "supported": true,
+      "initialized": true,
+      "enabled": true,
+      "paused": false,
+      "audible": true,
+      "hidden": false,
+      "contextState": "running",
+      "scene": "act3",
+      "sceneIndex": 3,
+      "sceneLabel": "第三幕 · 煎人寿",
+      "sceneOverride": "act3",
+      "progress": 0.5,
+      "effectiveProgress": 0.5,
+      "volume": 1
+    },
+    "invalidReturn": "act3",
+    "afterInvalid": {
+      "version": "1.0.0",
+      "supported": true,
+      "initialized": true,
+      "enabled": true,
+      "paused": false,
+      "audible": true,
+      "hidden": false,
+      "contextState": "running",
+      "scene": "act3",
+      "sceneIndex": 3,
+      "sceneLabel": "第三幕 · 煎人寿",
+      "sceneOverride": "act3",
+      "progress": 0.5,
+      "effectiveProgress": 0.5,
+      "volume": 1
+    },
+    "auto2": {
+      "version": "1.0.0",
+      "supported": true,
+      "initialized": true,
+      "enabled": true,
+      "paused": false,
+      "audible": true,
+      "hidden": false,
+      "contextState": "running",
+      "scene": "act3",
+      "sceneIndex": 3,
+      "sceneLabel": "第三幕 · 煎人寿",
+      "sceneOverride": null,
+      "progress": 0.5,
+      "effectiveProgress": 0.5,
+      "volume": 1
+    },
+    "invalidFromAutoReturn": "act3",
+    "afterInvalidAuto": {
+      "version": "1.0.0",
+      "supported": true,
+      "initialized": true,
+      "enabled": true,
+      "paused": false,
+      "audible": true,
+      "hidden": false,
+      "contextState": "running",
+      "scene": "act3",
+      "sceneIndex": 3,
+      "sceneLabel": "第三幕 · 煎人寿",
+      "sceneOverride": null,
+      "progress": 0.5,
+      "effectiveProgress": 0.5,
+      "volume": 1
+    }
+  },
+  "volumeChecks": {
+    "half": {
+      "state": {
+        "version": "1.0.0",
+        "supported": true,
+        "initialized": true,
+        "enabled": true,
+        "paused": false,
+        "audible": true,
+        "hidden": false,
+        "contextState": "running",
+        "scene": "act3",
+        "sceneIndex": 3,
+        "sceneLabel": "第三幕 · 煎人寿",
+        "sceneOverride": null,
+        "progress": 0.5,
+        "effectiveProgress": 0.5,
+        "volume": 0.5
+      },
+      "rt": {
+        "contextState": "running",
+        "currentTime": 16.749333333333333,
+        "masterGain": 0.22499999403953552,
+        "targetGain": 0.225,
+        "audible": true,
+        "hidden": false,
+        "pageHidden": false,
+        "visibility": "visible",
+        "contextsCreated": 1,
+        "contextsClosed": 0,
+        "stats": {
+          "persistent": 39,
+          "voicesCreated": 308,
+          "voiceActive": 0,
+          "voicePeak": 36
+        }
+      }
+    },
+    "full": {
+      "state": {
+        "version": "1.0.0",
+        "supported": true,
+        "initialized": true,
+        "enabled": true,
+        "paused": false,
+        "audible": true,
+        "hidden": false,
+        "contextState": "running",
+        "scene": "act3",
+        "sceneIndex": 3,
+        "sceneLabel": "第三幕 · 煎人寿",
+        "sceneOverride": null,
+        "progress": 0.5,
+        "effectiveProgress": 0.5,
+        "volume": 1
+      },
+      "rt": {
+        "contextState": "running",
+        "currentTime": 17.250666666666667,
+        "masterGain": 0.44999998807907104,
+        "targetGain": 0.45,
+        "audible": true,
+        "hidden": false,
+        "pageHidden": false,
+        "visibility": "visible",
+        "contextsCreated": 1,
+        "contextsClosed": 0,
+        "stats": {
+          "persistent": 39,
+          "voicesCreated": 308,
+          "voiceActive": 0,
+          "voicePeak": 36
+        }
+      }
+    }
+  },
+  "cal": 0.45,
+  "resetCheck": {
+    "preResetStats": {
+      "persistent": 39,
+      "voicesCreated": 319,
+      "voiceActive": 3,
+      "voicePeak": 36
+    },
+    "postResetStats": {
+      "persistent": 39,
+      "voicesCreated": 319,
+      "voiceActive": 0,
+      "voicePeak": 36
+    },
+    "newVoicesDuringRewind": 0
+  },
+  "highFrequencyProgress": {
+    "errs": [],
+    "state": {
+      "version": "1.0.0",
+      "supported": true,
+      "initialized": true,
+      "enabled": true,
+      "paused": false,
+      "audible": true,
+      "hidden": false,
+      "contextState": "running",
+      "scene": "act4",
+      "sceneIndex": 4,
+      "sceneLabel": "第四幕 · 命运",
+      "sceneOverride": null,
+      "progress": 0.85,
+      "effectiveProgress": 0.85,
+      "volume": 1
+    },
+    "rt": {
+      "contextState": "running",
+      "currentTime": 27.4,
+      "masterGain": 0.44999998807907104,
+      "targetGain": 0.45,
+      "audible": true,
+      "hidden": false,
+      "pageHidden": false,
+      "visibility": "visible",
+      "contextsCreated": 1,
+      "contextsClosed": 0,
+      "stats": {
+        "persistent": 39,
+        "voicesCreated": 375,
+        "voiceActive": 27,
+        "voicePeak": 36
+      }
+    }
+  },
+  "rapidToggle": [
+    {
+      "tag": "sync off->on +1.6s",
+      "state": {
+        "version": "1.0.0",
+        "supported": true,
+        "initialized": true,
+        "enabled": true,
+        "paused": false,
+        "audible": true,
+        "hidden": false,
+        "contextState": "running",
+        "scene": "act4",
+        "sceneIndex": 4,
+        "sceneLabel": "第四幕 · 命运",
+        "sceneOverride": null,
+        "progress": 0.85,
+        "effectiveProgress": 0.85,
+        "volume": 1
+      },
+      "rt": {
+        "contextState": "running",
+        "currentTime": 29.021333333333335,
+        "masterGain": 0.44999998807907104,
+        "targetGain": 0.45,
+        "audible": true,
+        "hidden": false,
+        "pageHidden": false,
+        "visibility": "visible",
+        "contextsCreated": 1,
+        "contextsClosed": 0,
+        "stats": {
+          "persistent": 39,
+          "voicesCreated": 375,
+          "voiceActive": 16,
+          "voicePeak": 36
+        }
+      }
+    },
+    {
+      "tag": "sync on->off->on->off +1.6s",
+      "state": {
+        "version": "1.0.0",
+        "supported": true,
+        "initialized": true,
+        "enabled": false,
+        "paused": false,
+        "audible": false,
+        "hidden": false,
+        "contextState": "suspended",
+        "scene": "act4",
+        "sceneIndex": 4,
+        "sceneLabel": "第四幕 · 命运",
+        "sceneOverride": null,
+        "progress": 0.85,
+        "effectiveProgress": 0.85,
+        "volume": 1
+      },
+      "rt": {
+        "contextState": "suspended",
+        "currentTime": 29.741333333333333,
+        "masterGain": 0,
+        "targetGain": 0.45,
+        "audible": false,
+        "hidden": false,
+        "pageHidden": false,
+        "visibility": "visible",
+        "contextsCreated": 1,
+        "contextsClosed": 0,
+        "stats": {
+          "persistent": 39,
+          "voicesCreated": 375,
+          "voiceActive": 16,
+          "voicePeak": 36
+        }
+      }
+    },
+    {
+      "tag": "re-enable +1.5s",
+      "state": {
+        "version": "1.0.0",
+        "supported": true,
+        "initialized": true,
+        "enabled": true,
+        "paused": false,
+        "audible": true,
+        "hidden": false,
+        "contextState": "running",
+        "scene": "act4",
+        "sceneIndex": 4,
+        "sceneLabel": "第四幕 · 命运",
+        "sceneOverride": null,
+        "progress": 0.85,
+        "effectiveProgress": 0.85,
+        "volume": 1
+      },
+      "rt": {
+        "contextState": "running",
+        "currentTime": 31,
+        "masterGain": 0.44999998807907104,
+        "targetGain": 0.45,
+        "audible": true,
+        "hidden": false,
+        "pageHidden": false,
+        "visibility": "visible",
+        "contextsCreated": 1,
+        "contextsClosed": 0,
+        "stats": {
+          "persistent": 39,
+          "voicesCreated": 395,
+          "voiceActive": 24,
+          "voicePeak": 36
+        }
+      }
+    },
+    {
+      "tag": "toggle x2 resolved=[false,true] +1.4s",
+      "state": {
+        "version": "1.0.0",
+        "supported": true,
+        "initialized": true,
+        "enabled": true,
+        "paused": false,
+        "audible": true,
+        "hidden": false,
+        "contextState": "running",
+        "scene": "act4",
+        "sceneIndex": 4,
+        "sceneLabel": "第四幕 · 命运",
+        "sceneOverride": null,
+        "progress": 0.85,
+        "effectiveProgress": 0.85,
+        "volume": 1
+      },
+      "rt": {
+        "contextState": "running",
+        "currentTime": 32.42133333333334,
+        "masterGain": 0.44999998807907104,
+        "targetGain": 0.45,
+        "audible": true,
+        "hidden": false,
+        "pageHidden": false,
+        "visibility": "visible",
+        "contextsCreated": 1,
+        "contextsClosed": 0,
+        "stats": {
+          "persistent": 39,
+          "voicesCreated": 395,
+          "voiceActive": 18,
+          "voicePeak": 36
+        }
+      }
+    },
+    {
+      "tag": "await toggle->false, toggle->true +1.3s",
+      "state": {
+        "version": "1.0.0",
+        "supported": true,
+        "initialized": true,
+        "enabled": true,
+        "paused": false,
+        "audible": true,
+        "hidden": false,
+        "contextState": "running",
+        "scene": "act4",
+        "sceneIndex": 4,
+        "sceneLabel": "第四幕 · 命运",
+        "sceneOverride": null,
+        "progress": 0.85,
+        "effectiveProgress": 0.85,
+        "volume": 1
+      },
+      "rt": {
+        "contextState": "running",
+        "currentTime": 33.72,
+        "masterGain": 0.44999998807907104,
+        "targetGain": 0.45,
+        "audible": true,
+        "hidden": false,
+        "pageHidden": false,
+        "visibility": "visible",
+        "contextsCreated": 1,
+        "contextsClosed": 0,
+        "stats": {
+          "persistent": 39,
+          "voicesCreated": 411,
+          "voiceActive": 28,
+          "voicePeak": 36
+        }
+      }
+    }
+  ],
+  "destroyRebuild": {
+    "before": {
+      "state": {
+        "version": "1.0.0",
+        "supported": true,
+        "initialized": true,
+        "enabled": true,
+        "paused": false,
+        "audible": true,
+        "hidden": false,
+        "contextState": "running",
+        "scene": "act4",
+        "sceneIndex": 4,
+        "sceneLabel": "第四幕 · 命运",
+        "sceneOverride": null,
+        "progress": 0.85,
+        "effectiveProgress": 0.85,
+        "volume": 1
+      },
+      "rt": {
+        "contextState": "running",
+        "currentTime": 38.36,
+        "masterGain": 0.44999998807907104,
+        "targetGain": 0.45,
+        "audible": true,
+        "hidden": false,
+        "pageHidden": false,
+        "visibility": "visible",
+        "contextsCreated": 1,
+        "contextsClosed": 0,
+        "stats": {
+          "persistent": 39,
+          "voicesCreated": 433,
+          "voiceActive": 18,
+          "voicePeak": 36
+        }
+      }
+    },
+    "destroyMs": 224,
+    "resolved": true,
+    "afterDestroy": {
+      "state": {
+        "version": "1.0.0",
+        "supported": true,
+        "initialized": false,
+        "enabled": false,
+        "paused": false,
+        "audible": false,
+        "hidden": false,
+        "contextState": "none",
+        "scene": "prologue",
+        "sceneIndex": 0,
+        "sceneLabel": "序 · 深空",
+        "sceneOverride": null,
+        "progress": 0,
+        "effectiveProgress": 0,
+        "volume": 1
+      },
+      "rt": {
+        "contextState": "none",
+        "currentTime": 0,
+        "masterGain": null,
+        "targetGain": 0.45,
+        "audible": false,
+        "hidden": false,
+        "pageHidden": false,
+        "visibility": "visible",
+        "contextsCreated": 1,
+        "contextsClosed": 1,
+        "stats": null
+      }
+    },
+    "initAgain": true,
+    "toggleAgain": true,
+    "rebuilt": {
+      "state": {
+        "version": "1.0.0",
+        "supported": true,
+        "initialized": true,
+        "enabled": true,
+        "paused": false,
+        "audible": true,
+        "hidden": false,
+        "contextState": "running",
+        "scene": "prologue",
+        "sceneIndex": 0,
+        "sceneLabel": "序 · 深空",
+        "sceneOverride": null,
+        "progress": 0,
+        "effectiveProgress": 0,
+        "volume": 1
+      },
+      "rt": {
+        "contextState": "running",
+        "currentTime": 1.7786666666666666,
+        "masterGain": 0.33719518780708313,
+        "targetGain": 0.45,
+        "audible": true,
+        "hidden": false,
+        "pageHidden": false,
+        "visibility": "visible",
+        "contextsCreated": 2,
+        "contextsClosed": 1,
+        "stats": {
+          "persistent": 39,
+          "voicesCreated": 0,
+          "voiceActive": 0,
+          "voicePeak": 0
+        }
+      }
+    },
+    "disabledAfter": {
+      "state": {
+        "version": "1.0.0",
+        "supported": true,
+        "initialized": true,
+        "enabled": false,
+        "paused": false,
+        "audible": false,
+        "hidden": false,
+        "contextState": "suspended",
+        "scene": "prologue",
+        "sceneIndex": 0,
+        "sceneLabel": "序 · 深空",
+        "sceneOverride": null,
+        "progress": 0,
+        "effectiveProgress": 0,
+        "volume": 1
+      },
+      "rt": {
+        "contextState": "suspended",
+        "currentTime": 2.501333333333333,
+        "masterGain": 0,
+        "targetGain": 0.45,
+        "audible": false,
+        "hidden": false,
+        "pageHidden": false,
+        "visibility": "visible",
+        "contextsCreated": 2,
+        "contextsClosed": 1,
+        "stats": {
+          "persistent": 39,
+          "voicesCreated": 0,
+          "voiceActive": 0,
+          "voicePeak": 0
+        }
+      }
+    }
+  },
+  "finishedAt": "2026-12-26T05:44:19.838Z",
+  "durationMs": 123568
+}
