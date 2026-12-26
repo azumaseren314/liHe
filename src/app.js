@@ -88,18 +88,20 @@
      play button — play the whole day slowly from WHERE YOU ARE.
      Pressing 播放 picks up at the current progress (no reset), walks through
      the remaining movements at the chosen speed, and stops on the end card
-     (≈ 3 min 41 s at 1×). Playback never starts on its own. Pressing 停止,
+     (≈ 1 min 50 s at 1×; the old 2× pace is the new 1×). Playback never starts on its own. Pressing 停止,
      scrolling, touching, arrow keys, Home/End or clicking the stage hands
      control back; pause holds playback; 重历 returns to the beginning and
      stops. Speeds: 0.5 / 0.75 / 1 / 1.25 / 1.5 / 2 × (button, or [ and ]).
      ------------------------------------------------------------------------ */
+  // v2.1 pacing: the old 2× is now 1× (the new "normal" pace), so every base
+  // duration is halved: 4.5+18+23+35+23+7 = 110.5 s (≈ 1 min 50 s) at 1×.
   const AUTO_PROGRAM = [
-    { from: 0.00, to: 0.06, dur: 9.0 },
-    { from: 0.06, to: 0.26, dur: 36.0 },
-    { from: 0.26, to: 0.47, dur: 46.0 },
-    { from: 0.47, to: 0.79, dur: 70.0 },
-    { from: 0.79, to: 0.95, dur: 46.0 },
-    { from: 0.95, to: 1.00, dur: 14.0 },
+    { from: 0.00, to: 0.06, dur: 4.5 },
+    { from: 0.06, to: 0.26, dur: 18.0 },
+    { from: 0.26, to: 0.47, dur: 23.0 },
+    { from: 0.47, to: 0.79, dur: 35.0 },
+    { from: 0.79, to: 0.95, dur: 23.0 },
+    { from: 0.95, to: 1.00, dur: 7.0 },
   ];
   const AUTO = (() => {
     const segs = [];

@@ -2169,7 +2169,7 @@ html.is-still .pause-veil.is-visible { opacity: 1; }
               <li><span>滚动 / 上滑</span>推移白昼</li>
               <li><span>光标 / 触摸</span>提灯</li>
               <li><span>播放 / A</span>从当前位置继续播放，不再从头重来；再按即停；滚动、触控、方向键或点画面即由你接管</li>
-              <li><span>速度 / [ ]</span>切换 0.5× · 0.75× · 1× · 1.25× · 1.5× · 2×（1× 全程约 3 分 41 秒；只影响播放，不影响手动滚动）</li>
+              <li><span>速度 / [ ]</span>切换 0.5× · 0.75× · 1× · 1.25× · 1.5× · 2×（1× 全程约 1 分 50 秒；0.5× 约 3 分 41 秒；只影响播放，不影响手动滚动）</li>
               <li><span>空格 / P</span>暂停 / 继续（暂停时播放也停驻）</li>
               <li><span>R</span>重历　<span>G</span>释文　<span>M</span>声景　<span>Esc</span>合上释文</li>
               <li><span>声音</span>可选，默认静默，建议佩戴耳机；播放不会替你开声</li>
@@ -5795,18 +5795,20 @@ window.KZ_SHADERS_ART = {"solar":"#version 300 es\nprecision highp float;\npreci
      play button — play the whole day slowly from WHERE YOU ARE.
      Pressing 播放 picks up at the current progress (no reset), walks through
      the remaining movements at the chosen speed, and stops on the end card
-     (≈ 3 min 41 s at 1×). Playback never starts on its own. Pressing 停止,
+     (≈ 1 min 50 s at 1×; the old 2× pace is the new 1×). Playback never starts on its own. Pressing 停止,
      scrolling, touching, arrow keys, Home/End or clicking the stage hands
      control back; pause holds playback; 重历 returns to the beginning and
      stops. Speeds: 0.5 / 0.75 / 1 / 1.25 / 1.5 / 2 × (button, or [ and ]).
      ------------------------------------------------------------------------ */
+  // v2.1 pacing: the old 2× is now 1× (the new "normal" pace), so every base
+  // duration is halved: 4.5+18+23+35+23+7 = 110.5 s (≈ 1 min 50 s) at 1×.
   const AUTO_PROGRAM = [
-    { from: 0.00, to: 0.06, dur: 9.0 },
-    { from: 0.06, to: 0.26, dur: 36.0 },
-    { from: 0.26, to: 0.47, dur: 46.0 },
-    { from: 0.47, to: 0.79, dur: 70.0 },
-    { from: 0.79, to: 0.95, dur: 46.0 },
-    { from: 0.95, to: 1.00, dur: 14.0 },
+    { from: 0.00, to: 0.06, dur: 4.5 },
+    { from: 0.06, to: 0.26, dur: 18.0 },
+    { from: 0.26, to: 0.47, dur: 23.0 },
+    { from: 0.47, to: 0.79, dur: 35.0 },
+    { from: 0.79, to: 0.95, dur: 23.0 },
+    { from: 0.95, to: 1.00, dur: 7.0 },
   ];
   const AUTO = (() => {
     const segs = [];
